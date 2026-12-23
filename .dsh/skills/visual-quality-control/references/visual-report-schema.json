@@ -1,0 +1,574 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://projectrpg.local/schemas/visual-report.schema.json",
+  "title": "ProjectRPG Visual Quality Report",
+  "description": "Evidence-based visual QA report. ACCEPTED/AWAITING_OWNER_APPROVAL require an actually inspected screenshot and no BLOCKER, CRITICAL or MAJOR defects. This schema checks report structure, not truthfulness or artistic quality.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "scene",
+    "build_identifier",
+    "resolution",
+    "evidence",
+    "measurements",
+    "subjective_scores",
+    "defects",
+    "limitations",
+    "owner_approval_required"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACCEPTED",
+        "REJECTED",
+        "UNVERIFIED",
+        "BLOCKED",
+        "AWAITING_OWNER_APPROVAL"
+      ],
+      "description": "ACCEPTED: independent QA acceptance, no owner approval outstanding. REJECTED: verified failure. UNVERIFIED: evidence incomplete. BLOCKED: concrete execution limitation. AWAITING_OWNER_APPROVAL: QA evidence is complete enough for a final owner decision."
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "gameplay_state",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "description": "Stable scene/check identifier."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable scene name."
+        },
+        "gameplay_state": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "movement",
+            "combat",
+            "interface",
+            "loading",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Relevant scene/state details: camera moment, HUD visibility, lighting, character state or other conditions."
+        }
+      }
+    },
+    "build_identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Reproducible identifier of the tested build/scene artifact (commit, artifact hash, labelled build)."
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32768,
+          "description": "Actual rendered gameplay viewport width in pixels, excluding desktop borders."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32768,
+          "description": "Actual rendered gameplay viewport height in pixels, excluding title bars and taskbars."
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "description": "Evidence register. At least one item; accepted/awaiting reports require an inspected screenshot."
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      },
+      "description": "Quantitative results with explicit units, method and evidence. Empty if none were reliably extracted; use limitations for unavailable values."
+    },
+    "subjective_scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_quality",
+        "proportions",
+        "silhouette_readability",
+        "environment_quality",
+        "texture_treatment",
+        "composition",
+        "lighting",
+        "color_harmony",
+        "visual_depth",
+        "animation_presentation",
+        "interface_consistency",
+        "overall_artistic_coherence"
+      ],
+      "properties": {
+        "character_quality": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "proportions": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "silhouette_readability": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "environment_quality": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "texture_treatment": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "composition": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "lighting": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "color_harmony": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "visual_depth": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "animation_presentation": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "interface_consistency": {
+          "$ref": "#/$defs/subjectiveScore"
+        },
+        "overall_artistic_coherence": {
+          "$ref": "#/$defs/subjectiveScore"
+        }
+      },
+      "description": "All twelve ProjectRPG art rubric categories. Score null means not evaluated and requires a rationale explaining why."
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/defect"
+      },
+      "description": "Visual defects with mandatory evidence and re-verification information."
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "What was not checked or cannot be concluded. Required to be non-empty for UNVERIFIED/BLOCKED."
+    },
+    "owner_approval_required": {
+      "type": "boolean",
+      "description": "True when explicit owner approval is still required before final acceptance. This flag is not evidence that approval was granted."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ACCEPTED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "owner_approval_required": {
+            "const": false
+          },
+          "evidence": {
+            "$ref": "#/$defs/inspectedScreenshotEvidence"
+          },
+          "defects": {
+            "$ref": "#/$defs/nonBlockingDefects"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "AWAITING_OWNER_APPROVAL"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "owner_approval_required": {
+            "const": true
+          },
+          "evidence": {
+            "$ref": "#/$defs/inspectedScreenshotEvidence"
+          },
+          "defects": {
+            "$ref": "#/$defs/nonBlockingDefects"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "REJECTED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "defects": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "UNVERIFIED",
+              "BLOCKED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "limitations": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "path",
+        "description",
+        "inspected_with_read_image"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "Evidence identifier referenced by measurements and defects, e.g. EV-001."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "screenshot",
+            "video_frame",
+            "recording",
+            "runtime_log",
+            "measurement",
+            "reference_image",
+            "other"
+          ],
+          "description": "screenshot is a still captured from the actual rendered build; video_frame is a captured/extracted frame."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Project-relative path or durable identifier of the artifact."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the artifact shows/proves, including scene state and moment where relevant."
+        },
+        "inspected_with_read_image": {
+          "type": "boolean",
+          "description": "True only if this actual image was opened through read_image and visually examined. False for non-image artifacts or when not inspected."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "Optional SHA-256 of the preserved artifact."
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "value",
+        "unit",
+        "method",
+        "evidence_ids",
+        "classification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "Measurement identifier, e.g. M-001."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What was measured, e.g. body_h_pct or follow_deviation_x."
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          ],
+          "description": "Numeric value, or a short interval/qualitative result when a single number would be false precision."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unit and normalization basis, e.g. '% H gameplay viewport', 'px', 's' or 'HEX'."
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ROI, mask/bbox rule, tool/formula and how excluded layers (HUD, wings, shadows, VFX) were handled."
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "IDs of evidence artifacts supporting this measurement."
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "MEASURED",
+            "OBSERVED",
+            "INFERRED",
+            "ESTIMATED",
+            "UNKNOWN"
+          ]
+        },
+        "uncertainty": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Measurement error or confidence rationale."
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional region of interest or screen-space location."
+        }
+      }
+    },
+    "subjectiveScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "rationale"
+      ],
+      "properties": {
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Integer 0-10 from art-quality-rubric.md; null only when not evaluated."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Specific observed indicators and evidence IDs; required also for a null score."
+        }
+      }
+    },
+    "defect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "severity",
+        "evidence_ids",
+        "location",
+        "expected_behavior",
+        "actual_behavior",
+        "supporting_evidence",
+        "proposed_correction",
+        "verification_procedure",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^DEF-[A-Za-z0-9._-]+$",
+          "description": "Defect ID, e.g. DEF-001."
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "BLOCKER",
+            "CRITICAL",
+            "MAJOR",
+            "MINOR",
+            "POLISH"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Screenshot/frame or other evidence IDs showing the defect."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Scene layer/object and screen location or normalized region."
+        },
+        "expected_behavior": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Expected visual result and the approved requirement it comes from."
+        },
+        "actual_behavior": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is actually rendered/visible."
+        },
+        "supporting_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Observation/measurement/comparison proving the actual behavior."
+        },
+        "proposed_correction": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Concrete proposed fix; not yet a verified result."
+        },
+        "verification_procedure": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Equivalent scenario, screenshot/frame and metric needed to verify the fix and check regressions."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "FIXED",
+            "VERIFIED",
+            "REGRESSION",
+            "DEFERRED"
+          ]
+        }
+      }
+    },
+    "inspectedScreenshotEvidence": {
+      "type": "array",
+      "contains": {
+        "type": "object",
+        "required": [
+          "type",
+          "inspected_with_read_image"
+        ],
+        "properties": {
+          "type": {
+            "const": "screenshot"
+          },
+          "inspected_with_read_image": {
+            "const": true
+          }
+        }
+      },
+      "minContains": 1
+    },
+    "nonBlockingDefects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "if": {
+          "properties": {
+            "severity": {
+              "enum": [
+                "BLOCKER",
+                "CRITICAL",
+                "MAJOR"
+              ]
+            }
+          },
+          "required": [
+            "severity"
+          ]
+        },
+        "then": {
+          "properties": {
+            "status": {
+              "const": "VERIFIED"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        }
+      },
+      "description": "In ACCEPTED/AWAITING_OWNER_APPROVAL reports, BLOCKER/CRITICAL/MAJOR entries may appear only as retained history with status VERIFIED. Open, fixed-but-unverified, regressed or deferred high-severity defects are not compatible with those statuses. MINOR/POLISH issues may remain and be documented."
+    }
+  }
+}

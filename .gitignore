@@ -1,0 +1,87 @@
+# ProjectRPG version-control exclusions.
+# Project instructions, local Skills, docs, memory and approved source assets are not ignored.
+
+# Godot import cache and generated editor state
+.godot/
+
+# Temporary files and developer caches
+*.tmp
+*.temp
+*.bak
+*.log
+*~
+*.swp
+*.swo
+*.pid
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Personal editor/OS settings
+.vscode/
+.idea/
+*.suo
+*.user
+*.DotSettings.user
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secret configurations and credentials (never commit these)
+.env
+.env.*
+.credentials.yaml
+.credentials.*
+*.credentials.yaml
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local backups and generated builds
+tools/backups/
+builds/
+
+# Temporary generation results and intermediate artifacts
+tmp/
+temp/
+.cache/
+generated/
+output/
+*.part
+*.partial
+*.download
+
+# Derivative/temporary screenshots; curated evidence screenshots remain trackable
+screenshots/tmp/
+screenshots/temp/
+screenshots/derived/
+screenshots/_work/
+
+# Local saves / user-specific runtime state
+saves/
+save/
+*.sav
+*.save
+
+# Large neural-network models (never commit weights to this repository)
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+*.ggml
+
+# Third-party/dependency trees and Python bytecode
+node_modules/
+__pycache__/
+pycache/
+*.py[cod]
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
