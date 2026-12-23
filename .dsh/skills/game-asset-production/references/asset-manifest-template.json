@@ -1,0 +1,119 @@
+{
+  "schema": "projectrpg.asset-manifest.v1",
+  "asset_id": "replace-with-stable-lowercase-id",
+  "name": "Человекочитаемое название черновика",
+  "asset_type": "character_concept | environment_concept | ability_icon | hud_mockup | contact_sheet | derivative | other",
+  "intended_use": "Для чего подготовлен материал; для Lab — только визуальный черновик/макет",
+  "status": "CONCEPT",
+  "status_meanings": {
+    "CONCEPT": "Экспериментальная идея/исходный сгенерированный или нарисованный черновик",
+    "DRAFT": "Промежуточная производная либо неутверждённый кандидат: вырезка, уменьшение, компоновка",
+    "MOCKUP": "Статичный демонстрационный макет композиции/интерфейса, не работающая функция",
+    "IN_REVIEW": "Передано владельцу/QA; ожидает явного решения",
+    "APPROVED": "Только явное решение владельца; агент не присваивает самостоятельно",
+    "FINAL": "Только отдельная производственная приёмка владельца; агент не присваивает самостоятельно"
+  },
+  "created_at": "2026-12-23T00:00:00Z",
+  "created_by_role": "AI-помощник ProjectRPG",
+  "owner_approval": {
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null,
+    "scope": null,
+    "note": "Отсутствие отметки означает отсутствие утверждения, а не согласие по умолчанию."
+  },
+  "source": {
+    "kind": "local_ai_generation | local_pillow_vector | derivative | other",
+    "original_path": "generated/relative/source.png",
+    "original_sha256": "64-hex-sha256-or-placeholder-not-a-secret",
+    "parent_assets": [
+      {
+        "asset_id": "parent-id",
+        "path": "generated/relative/parent.png",
+        "sha256": "64-hex-sha256",
+        "relationship": "original_for_cutout | resized_from | background_for_mockup | icon_source | other"
+      }
+    ],
+    "license": "CreativeML Open RAIL++-M for SDXL outputs; see docs/models/SDXL_BASE_1_0.md",
+    "license_notes": "Ограничения использования и ответственность пользователя; не юридическая гарантия.",
+    "model": {
+      "name": "Stable Diffusion XL Base 1.0",
+      "filename": "sd_xl_base_1.0.safetensors",
+      "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+      "license": "CreativeML Open RAIL++-M"
+    }
+  },
+  "generation": {
+    "adapter": "tools/art/generate_image.py",
+    "workflow_sha256": "e1782e2a4e3be1a1101e70f9bfc89e85a23a25e74181da1eaf68018bf3b07875",
+    "instantiated_workflow_sha256": "optional-per-job-hash",
+    "positive_prompt_sha256": "64-hex",
+    "negative_prompt_sha256": "64-hex",
+    "seed": 0,
+    "steps": 25,
+    "cfg": 6.5,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "denoise": 1.0,
+    "batch_size": 1,
+    "width": 1024,
+    "height": 1024,
+    "prompt_id": "local-comfyui-prompt-id",
+    "generation_seconds": 0.0,
+    "vram_note": "sampled estimate, not a continuous hardware peak"
+  },
+  "file": {
+    "path": "generated/relative/result.png",
+    "format": "PNG",
+    "mode": "RGBA | RGB | L",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 0,
+    "sha256": "64-hex-sha256-after-reopen-verify"
+  },
+  "preparation": {
+    "tool": "Pillow 12.3.0 / OpenCV 5.1.0 / NumPy 2.3.5 (existing local packages only)",
+    "method": "resize_lanczos | grabcut_soft_alpha_color_decontamination | pillow_vector_composite | none",
+    "parameters": {},
+    "no_stretching": true,
+    "original_unchanged_verified": true,
+    "provenance_notes": "Кратко, что именно сделано и какие ограничения."
+  },
+  "alpha": {
+    "applicable": false,
+    "has_real_rgba_alpha": false,
+    "bbox_nonzero_xyxy": null,
+    "transparent_fraction": null,
+    "semi_transparent_fraction": null,
+    "opaque_fraction": null,
+    "reviewed_on_light_background": false,
+    "reviewed_on_dark_background": false,
+    "reviewed_on_colour_background": false,
+    "edge_findings": []
+  },
+  "quality_control": {
+    "machine_checks_passed": false,
+    "read_image_inspected": false,
+    "inspected_by": [],
+    "strengths": [],
+    "defects_or_limitations": [
+      {
+        "severity": "MINOR | MAJOR | CRITICAL | NOTE",
+        "area": "hair | crown | wings | staff_glow | palette | readability | other",
+        "observation": "Что реально видно/измерено",
+        "follow_up": "Что проверить/исправить; без самовольной установки пакетов/моделей."
+      }
+    ],
+    "scores_0_10": {}
+  },
+  "approval_trail": [
+    {
+      "status": "CONCEPT",
+      "actor": "AI-помощник ProjectRPG",
+      "at": "2026-12-23T00:00:00Z",
+      "basis": "Создано в разрешённой экспериментальной работе; это не решение владельца."
+    }
+  ],
+  "tags": []
+}

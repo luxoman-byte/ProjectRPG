@@ -29,32 +29,33 @@ Git Bash или `git-cmd.exe` для обычной работы не нужны
 
 ## 2. Текущее состояние репозитория
 
-| Параметр | Значение после AI Art Generation Core 1.0 |
+| Параметр | Значение после Visual Development Lab 1.0 |
 |---|---|
 | Единственный репозиторий | `C:\GameDev\ProjectRPG\.git` |
 | Ветка | `main` |
 | Начальный (root) коммит | `6c18d1b7e233ca5d180f7fafb7c9318fd596bb34` — `Initialize ProjectRPG development infrastructure and Game Development Core 1.0` |
 | Локальный тег базовой линии | `infrastructure-core-v1.0` — аннотированный, указывает на начальный коммит |
 | Второй локальный коммит | `78b99621fb1e1966a400694c555cf2dd722b45e3` — `Add local ComfyUI infrastructure and tooling` |
-| Третий локальный коммит | `Add local SDXL image generation adapter and art production skills` — адаптер `tools/art/*`, Skills 07–08, документация AI Art Core, обновлённая память и проверочные JSON; hash — `git log -1` |
+| Третий локальный коммит | `edbe0e4d4d0432757b382ed00f7552a38a83e5f3` — `Add local SDXL image generation adapter and art production skills`: адаптер `tools/art/*`, Skills 07–08, документация AI Art Core, память и проверочные JSON |
+| Четвёртый локальный коммит | `Add Visual Development Lab tools, skills and documentation` — 4 вспомогательных инструмента, Skills 09–11, документация Visual Lab, обновлённая память; hash — `git log -1` |
 | Локальная идентичность | только в `.git/config`: `user.name = ProjectRPG`, `user.email = projectrpg@localhost` |
 | Локальные параметры | `core.autocrlf=false`, `core.quotepath=false`; глобальные настройки Git не изменялись |
 | Remotes / публикация | remotes отсутствуют; GitHub-аккаунт не создавался, ничего не отправлялось |
-| Tracked files | 32 в начальном коммите; 42 после второго; **65 после третьего** (добавлены 23 проверенных пути: 9 файлов двух Skills, 3 документа, 6 файлов адаптера/конфигов/workflow, 5 служебных свидетельств) |
+| Tracked files | 32 в начальном коммите; 42 после второго; 65 после третьего; **83 после четвёртого** (добавлены 18 проверенных путей: 12 файлов трёх Skills, 4 вспомогательных инструмента, 2 документа; обновлены AGENTS/память/GIT_WORKFLOW) |
 
-**Состав базовой линии:** `AGENTS.md`, `.gitignore`, все 19 файлов шести Skills Game Development Core `.dsh/skills/`, пять исходных документов `docs/`, пять канонических файлов `memory/`, локальный валидатор `tools/validation/validate_gdc_schema.cjs`. Резервные копии `tools/backups/` в коммиты не входили. Внешние программы `C:\GameDev\Tools\Git` и `C:\GameDev\Tools\ComfyUI`, скачанные архивы, модель/веса, черновики `generated/`, `ProjectAeria` и `References` в Git не добавлялись. В третьем коммите — только код/конфиги/workflow адаптера, 9 файлов Skills 07–08, документы/память и обезличенные JSON/тексты официальной лицензии/метаданных; ни одного `*.safetensors`/PNG/JPEG/лога/веса/дистрибутива там нет.
+**Состав базовой линии:** `AGENTS.md`, `.gitignore`, все 19 файлов шести Skills Game Development Core `.dsh/skills/`, пять исходных документов `docs/`, пять канонических файлов `memory/`, локальный валидатор `tools/validation/validate_gdc_schema.cjs`. Резервные копии `tools/backups/` в коммиты не входили. Внешние программы `C:\GameDev\Tools\Git` и `C:\GameDev\Tools\ComfyUI`, скачанные архивы, модель/веса, черновики `generated/`, `ProjectAeria` и `References` в Git не добавлялись. В третьем коммите — только код/конфиги/workflow адаптера, 9 файлов Skills 07–08, документы/память и обезличенные JSON/тексты официальной лицензии/метаданных. В четвёртом — 4 проверенных Python-инструмента, 12 текстовых/JSON файлов трёх новых Skills, `docs/VISUAL_LAB_1_0.md`, `docs/VISUAL_LAB_1_0_VISUAL_AUDIT.md`, обновлённые AGENTS/память/GIT_WORKFLOW. **Ни одного `*.safetensors`/PNG/JPEG/лога/веса/дистрибутива/черновика в коммитах нет.**
 
 Проверка после создания репозитория и коммитов:
 
 ```powershell
 & $git -C 'C:\GameDev\ProjectRPG' status --short --branch
-& $git -C 'C:\GameDev\ProjectRPG' log --oneline --decorate -3
+& $git -C 'C:\GameDev\ProjectRPG' log --oneline --decorate -4
 & $git -C 'C:\GameDev\ProjectRPG' tag --list --format='%(refname:short) -> %(objectname:short)'
 & $git -C 'C:\GameDev\ProjectRPG' ls-files
 & $git -C 'C:\GameDev\ProjectRPG' remote -v
 ```
 
-Ожидаемо: ветка `main`, чистый статус после третьего коммита, три коммита, тег на начальном коммите, отсутствие remotes. Если появились изменения — сначала пойми, чьи они и к какой задаче относятся; не откатывай и не удаляй их вслепую.
+Ожидаемо: ветка `main`, чистый статус после четвёртого коммита, четыре коммита, тег на начальном коммите, отсутствие remotes. Если появились изменения — сначала пойми, чьи они и к какой задаче относятся; не откатывай и не удаляй их вслепую.
 
 ## 3. Что отслеживается, а что исключается
 
