@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/camera_controller.gd" id="1_camera_controller"]
+
+[node name="FollowCamera" type="Camera2D"]
+zoom = Vector2(1.25, 1.25)
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 704
+position_smoothing_enabled = false
+ignore_rotation = true
+script = ExtResource("1_camera_controller")
+zoom_value = 1.25
+target_path = NodePath("")
+world_rect = Rect2(0, 0, 1280, 704)
+feet_screen_ratio = Vector2(0.5, 0.575)
+smoothing_speed = 10.0

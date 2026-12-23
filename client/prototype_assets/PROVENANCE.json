@@ -1,0 +1,109 @@
+{
+  "schema": "projectrpg.prototype_asset_provenance.v1",
+  "stage": "ProjectRPG Playable Prototype 0.1",
+  "note": "Only selected small resources copied from generated/. Art originally experimental; runtime uses DRAFT/CONCEPT derivatives, owner approval of final art is not implied.",
+  "records": [
+    {
+      "path": "environments/green_plaza_b3_source_1280x704.png",
+      "status": "CONCEPT",
+      "bytes": 1699974,
+      "sha256": "f5885922a7862eb639eddb205253cef56d384c662501268141ac2f72819a4d4e",
+      "source_path": "generated/environments/lab01_env_b_green_v3_20261223T164530Z_4c24eafc.png",
+      "source_sha256": "f5885922a7862eb639eddb205253cef56d384c662501268141ac2f72819a4d4e",
+      "note": "Byte-identical selected raw B3 clean environment, seed620203."
+    },
+    {
+      "path": "characters/luna_mage_cutout_draft.png",
+      "status": "DRAFT_PROTOTYPE",
+      "bytes": 683967,
+      "sha256": "65e096416dd5a44e48ae74b4817df5b0eba76474e32efdb81c82b6c980cddbe3",
+      "source_path": "generated/mockups/visual_lab_01/character/CUTOUT_mage_concept_001_RGBA.png",
+      "source_sha256": "65e096416dd5a44e48ae74b4817df5b0eba76474e32efdb81c82b6c980cddbe3",
+      "note": "Byte-identical RGBA cutout DRAFT; staff glow is dense/opaque, not final art."
+    },
+    {
+      "path": "ui/portrait_luna_round_draft.png",
+      "status": "DRAFT_PROTOTYPE",
+      "bytes": 105714,
+      "sha256": "28d15f49889ee84df13e1f62bff14a474f7270b3d4c1a7c29834edc138b8b1d2",
+      "width": 256,
+      "height": 256,
+      "derived_from": "generated/mockups/visual_lab_01/character/CUTOUT_mage_concept_001_RGBA.png",
+      "source_sha256": "65e096416dd5a44e48ae74b4817df5b0eba76474e32efdb81c82b6c980cddbe3",
+      "method": "Pillow crop(300,94,600,394) of existing RGBA cutout, LANCZOS downscale, mild unsharp, teal gradient backdrop, circular alpha; original untouched",
+      "note": "Round UI portrait derivative. Cutout glow remains a known limitation of the DRAFT source."
+    },
+    {
+      "path": "ui/minimap_green_plaza_draft.png",
+      "status": "DRAFT_PROTOTYPE",
+      "bytes": 36767,
+      "sha256": "2b156ae6169f0b5132fc4d2f4f47e64e9c94929cf4cc8d44fed5fafb4981dafb",
+      "width": 160,
+      "height": 160,
+      "derived_from": "generated/environments/lab01_env_b_green_v3_20261223T164530Z_4c24eafc.png",
+      "source_sha256": "f5885922a7862eb639eddb205253cef56d384c662501268141ac2f72819a4d4e",
+      "method": "Real raw B3 resized to160x88 with LANCZOS, placed in a160px circular dark-teal HUD disc; no invented map geography",
+      "note": "Minimap background only; live player and portal markers are drawn separately by the Godot HUD at runtime from real world coordinates."
+    },
+    {
+      "path": "icons/arcane_star.png",
+      "status": "CONCEPT",
+      "bytes": 40308,
+      "sha256": "0af94abafad64a5ec91f47c530f4f09f634ff1e25215119c9023f77a59b25b94",
+      "source_path": "generated/mockups/visual_lab_01/icons/arcane_star_original_128x128.png",
+      "source_sha256": "0af94abafad64a5ec91f47c530f4f09f634ff1e25215119c9023f77a59b25b94",
+      "production_status": "DRAFT runtime icon for Prototype 0.1",
+      "original_generated_png": "generated/icons/magic_skill_icon_001_20261223T161756Z_b112c2a1.png",
+      "original_generated_sha256": "e5d661cabef6a7620f07016f416faad9221eb6c3ac918cfb7faad82ac024689f",
+      "note": "Existing 128px derivative; not redrawn or approved as final."
+    },
+    {
+      "path": "icons/healing.png",
+      "status": "CONCEPT",
+      "bytes": 37459,
+      "sha256": "b551d0380ef6322a0cb5342a818c4b05eefc2d0e60524a904495009040c81d25",
+      "source_path": "generated/mockups/visual_lab_01/icons/healing_128x128.png",
+      "source_sha256": "b551d0380ef6322a0cb5342a818c4b05eefc2d0e60524a904495009040c81d25",
+      "production_status": "DRAFT runtime icon for Prototype 0.1",
+      "original_generated_png": "generated/icons/lab01_icon_healing_20261223T164857Z_00a7e25f.png",
+      "original_generated_sha256": "749c2e911674fe9fda2f8719cc3c894e27e27ed848c184ca71b2bcd3b9447623",
+      "note": "Existing 128px derivative; not redrawn or approved as final."
+    },
+    {
+      "path": "icons/arcane_shield.png",
+      "status": "CONCEPT",
+      "bytes": 39948,
+      "sha256": "22e1624e1cdccccfd0d79fe1e6328d49ab1f644ed225cd5292c8e9d39a2b6be2",
+      "source_path": "generated/mockups/visual_lab_01/icons/arcane_shield_128x128.png",
+      "source_sha256": "22e1624e1cdccccfd0d79fe1e6328d49ab1f644ed225cd5292c8e9d39a2b6be2",
+      "production_status": "DRAFT runtime icon for Prototype 0.1",
+      "original_generated_png": "generated/icons/lab01_icon_arcaneshield_20261223T164920Z_f9e99d03.png",
+      "original_generated_sha256": "3cde97610d768f27607cbb7542b0ebc5189760a998898ef4268ed9f1ee481b06",
+      "note": "Existing 128px derivative; not redrawn or approved as final."
+    },
+    {
+      "path": "icons/lightning.png",
+      "status": "CONCEPT",
+      "bytes": 31622,
+      "sha256": "1b457521ff332bc6932aaef3edd98666f5a5f0055be331b062037f0efd798c90",
+      "source_path": "generated/mockups/visual_lab_01/icons/lightning_128x128.png",
+      "source_sha256": "1b457521ff332bc6932aaef3edd98666f5a5f0055be331b062037f0efd798c90",
+      "production_status": "DRAFT runtime icon for Prototype 0.1",
+      "original_generated_png": "generated/icons/lab01_icon_lightning_20261223T164944Z_d8ff0a35.png",
+      "original_generated_sha256": "6f82918afcde745109246f286f78f37167c01cc1744c3484693d84103b3a2425",
+      "note": "Existing 128px derivative; not redrawn or approved as final."
+    },
+    {
+      "path": "icons/teleportation.png",
+      "status": "CONCEPT",
+      "bytes": 34813,
+      "sha256": "ae7b564c36958e070858c145bf07847e263ce012b1e190021b3cd43959f82cae",
+      "source_path": "generated/mockups/visual_lab_01/icons/teleportation_128x128.png",
+      "source_sha256": "ae7b564c36958e070858c145bf07847e263ce012b1e190021b3cd43959f82cae",
+      "production_status": "DRAFT runtime icon for Prototype 0.1",
+      "original_generated_png": "generated/icons/lab01_icon_teleport_20261223T165007Z_982b92ed.png",
+      "original_generated_sha256": "5021c739781f0ee6398beba534f78b275c11a7b72bb855a5fe2fe9a4af9f77a8",
+      "note": "Existing 128px derivative; not redrawn or approved as final."
+    }
+  ]
+}

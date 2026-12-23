@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/green_plaza.gd" id="1_green_plaza_script"]
+[ext_resource type="Texture2D" path="res://prototype_assets/environments/green_plaza_b3_source_1280x704.png" id="2_green_plaza_texture"]
+
+[node name="GreenPlaza" type="Node2D"]
+script = ExtResource("1_green_plaza_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -100
+texture_filter = 2
+texture_repeat = 1
+position = Vector2(640, 352)
+texture = ExtResource("2_green_plaza_texture")
+centered = true

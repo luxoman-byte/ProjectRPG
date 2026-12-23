@@ -1,0 +1,40 @@
+; Engine configuration file.
+; ProjectRPG — Playable Prototype 0.1
+; Experimental 2D runtime with painted 2.5D presentation, not final architecture.
+
+config_version=5
+
+[application]
+
+config/name="ProjectRPG - Playable Prototype 0.1"
+config/description="Limited playable prototype: Luna, GREEN PLAZA B3, fixed high-angle camera, portal interaction and real HUD."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/version="0.1.0"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="ProjectRPG_PlayablePrototype_0_1"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.035, 0.09, 0.12, 1)
+
+[autoload]
+
+GameInput="*res://scripts/core/game_input.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.035, 0.09, 0.12, 1)
+textures/canvas_textures/default_texture_filter=1
+2d/snap/snap_2d_transforms_to_pixel=false
