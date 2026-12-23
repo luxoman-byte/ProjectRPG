@@ -50,14 +50,15 @@
 - `docs/ENVIRONMENT_PHASE0.md`, `docs/INSTALL_OPTIONS.md` — диагностика среды и исследование вариантов установки (историческая основа; актуальные статусы — в `memory/PROGRESS.md`).
 - `docs/GIT_WORKFLOW.md` — фактический путь локального Git, состояние репозитория, правила коммитов/тегов, `.gitignore` и безопасного восстановления.
 - `docs/COMFYUI_SETUP.md` — проверенная установка ComfyUI Portable NVIDIA, собственное окружение Python/PyTorch/CUDA, запуск и локальный API.
-- `docs/GENERATION_PIPELINE.md` — только будущий план интеграции Harness/локальной генерации; модели и генерация не утверждены/не проверены.
-- `.dsh/skills/` — шесть локальных проектных Skills Game Development Core 1.0; правила выбора — в разделе 7.
+- `docs/GENERATION_PIPELINE.md` — фактический реализованный локальный конвейер Harness↔ComfyUI 1.0, границы и будущие шаги; `docs/AI_ART_GENERATION.md` — эксплуатация адаптера; `docs/AI_ART_TEST_RESULTS.md` — результаты трёх концептов и ограничения; `docs/models/SDXL_BASE_1_0.md` — паспорт/лицензия SDXL Base 1.0.
+- `.dsh/skills/` — восемь локальных проектных Skills: шесть Game Development Core 1.0 + `game-image-generation` и `comfyui-workflows`; правила выбора — в разделе 7.
 - `tools/Start_ComfyUI.bat`, `tools/Check_ComfyUI.ps1` — безопасный локальный запуск NVIDIA-сборки и read-only проверка её состояния.
+- `tools/art/` — локальный stdlib-адаптер (`comfy_client.py`, `generate_image.py`, `check_generation.py`), утверждённые config/workflow; `generated/` — только черновики `CONCEPT` вне Git, не `assets-source/`.
 - `tools/backups/` — резервные копии конфигурации и служебные материалы.
 
 ## 6. Текущий статус (2026-12-23)
 
-Подготовка Phase 0: структура `C:\GameDev\ProjectRPG` и документы созданы; игровой код и `project.godot` отсутствуют. `skill-filesystem` и `agent-instructions` активны; шесть локальных Skills Game Development Core 1.0 установлены и проверены. В рамках ограниченного разрешения владельца H-09/D-033 установлены только официальные Git for Windows Portable x64 (`C:\GameDev\Tools\Git\cmd\git.exe`) и ComfyUI Windows Portable NVIDIA (`C:\GameDev\Tools\ComfyUI\`); создан локальный Git-репозиторий ProjectRPG с baseline-коммитом/тегом `infrastructure-core-v1.0` и коммитом инфраструктуры ComfyUI. Локальный API и NVIDIA CUDA проверены; генеративные модели не загружались, генерация изображений не проверялась. Другие программы, MCP, профиль DSH, встроенный Python DSH, ProjectAeria и References не изменялись. См. `memory/PROGRESS.md`, `docs/GIT_WORKFLOW.md`, `docs/COMFYUI_SETUP.md`.
+Подготовка Phase 0: структура `C:\GameDev\ProjectRPG` и документы созданы; игровой код и `project.godot` отсутствуют. `skill-filesystem` и `agent-instructions` активны; установлены 8 локальных Skills: шесть Game Development Core 1.0 и два AI Art Generation Core 1.0. По ограниченным разрешениям H-09/D-033 установлены официальные Git for Windows Portable x64 (`C:\GameDev\Tools\Git\cmd\git.exe`) и ComfyUI Windows Portable NVIDIA (`C:\GameDev\Tools\ComfyUI\`); создан локальный Git-репозиторий с baseline-коммитом/тегом `infrastructure-core-v1.0` и последующими коммитами. По H-10/D-036 установлена ровно одна проверенная модель SDXL Base 1.0 вне Git, создан локальный адаптер `tools/art/*`; три тестовых концепта реально сгенерированы, проверены через `read_image` и остаются `CONCEPT` (в `generated/`, не `assets-source/`, не утверждены). Дополнительные модели/VAE/LoRA/Refiner/Custom Nodes/пакеты/платные API не использовались; MCP, профиль DSH, встроенный Python DSH, ProjectAeria и References не изменялись. См. `memory/PROGRESS.md`, `docs/AI_ART_GENERATION.md`, `docs/AI_ART_TEST_RESULTS.md`.
 
 ## 7. Game Development Skill Routing
 
@@ -67,5 +68,7 @@
 - `game-camera-composition`: камера, ракурс, масштаб и композиция.
 - `visual-quality-control`: проверка визуального результата и сравнение скриншотов.
 - `game-project-memory`: начало и завершение значительных этапов, сохранение решений и прогресса.
+- `game-image-generation`: локальная экспериментальная генерация концептов только с одобренными моделями/параметрами, prompt-шаблоны, метаданные, read_image, ограничение итераций и отделение CONCEPT от финального ресурса.
+- `comfyui-workflows`: проверенная работа с локальным ComfyUI/API/workflow, очередь, GPU/VRAM, диагностика и безопасная остановка только собственного процесса; без автоматических Custom Nodes/моделей.
 
 Используй штатный skill tool по точному имени, когда соответствующий Skill доступен. Не загружай все Skills без необходимости. В типичной задаче выбирай только релевантные Skills, обычно от одного до трёх. Если Skill отсутствует, не утверждай, что он был применён. Данные инструкции не должны изменять утверждённые владельцем требования.

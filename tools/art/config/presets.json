@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "default_preset": "sdxl_base_concept_v1",
+  "limits": {
+    "min_side": 512,
+    "max_side": 1280,
+    "multiple_of": 64,
+    "max_pixels": 1050000,
+    "batch_size": 1,
+    "min_steps": 1,
+    "max_steps": 50,
+    "min_cfg": 1.0,
+    "max_cfg": 20.0,
+    "max_prompt_chars": 6000
+  },
+  "allowed_categories": [
+    "characters",
+    "environments",
+    "icons",
+    "tests"
+  ],
+  "presets": {
+    "sdxl_base_concept_v1": {
+      "description": "Approved local SDXL Base 1.0 text-to-image concept preset",
+      "model_id": "sdxl_base_1_0",
+      "workflow": "workflows/sdxl_text_to_image.json",
+      "steps": 25,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "batch_size": 1
+    }
+  }
+}

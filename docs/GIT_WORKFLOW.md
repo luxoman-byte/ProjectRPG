@@ -29,31 +29,32 @@ Git Bash или `git-cmd.exe` для обычной работы не нужны
 
 ## 2. Текущее состояние репозитория
 
-| Параметр | Значение после Infrastructure 1.0 |
+| Параметр | Значение после AI Art Generation Core 1.0 |
 |---|---|
 | Единственный репозиторий | `C:\GameDev\ProjectRPG\.git` |
 | Ветка | `main` |
 | Начальный (root) коммит | `6c18d1b7e233ca5d180f7fafb7c9318fd596bb34` — `Initialize ProjectRPG development infrastructure and Game Development Core 1.0` |
 | Локальный тег базовой линии | `infrastructure-core-v1.0` — аннотированный, указывает на начальный коммит |
-| Второй локальный коммит | `Add local ComfyUI infrastructure and tooling` — добавляет эту документацию, скрипты, обновлённую память и служебные артефакты проверки; его полный hash смотри `git log -2` |
+| Второй локальный коммит | `78b99621fb1e1966a400694c555cf2dd722b45e3` — `Add local ComfyUI infrastructure and tooling` |
+| Третий локальный коммит | `Add local SDXL image generation adapter and art production skills` — адаптер `tools/art/*`, Skills 07–08, документация AI Art Core, обновлённая память и проверочные JSON; hash — `git log -1` |
 | Локальная идентичность | только в `.git/config`: `user.name = ProjectRPG`, `user.email = projectrpg@localhost` |
 | Локальные параметры | `core.autocrlf=false`, `core.quotepath=false`; глобальные настройки Git не изменялись |
 | Remotes / публикация | remotes отсутствуют; GitHub-аккаунт не создавался, ничего не отправлялось |
-| Tracked files | 32 в начальном коммите; 42 после второго коммита (добавлены три документа, два скрипта и служебные файлы проверки) |
+| Tracked files | 32 в начальном коммите; 42 после второго; **65 после третьего** (добавлены 23 проверенных пути: 9 файлов двух Skills, 3 документа, 6 файлов адаптера/конфигов/workflow, 5 служебных свидетельств) |
 
-**Состав базовой линии:** `AGENTS.md`, `.gitignore`, все 19 файлов шести Skills в `.dsh/skills/`, пять исходных документов `docs/`, пять канонических файлов `memory/`, локальный валидатор `tools/validation/validate_gdc_schema.cjs`. Резервные копии `tools/backups/` в коммиты не входили. Внешние программы `C:\GameDev\Tools\Git` и `C:\GameDev\Tools\ComfyUI`, скачанные архивы, `ProjectAeria` и `References` в Git не добавлялись.
+**Состав базовой линии:** `AGENTS.md`, `.gitignore`, все 19 файлов шести Skills Game Development Core `.dsh/skills/`, пять исходных документов `docs/`, пять канонических файлов `memory/`, локальный валидатор `tools/validation/validate_gdc_schema.cjs`. Резервные копии `tools/backups/` в коммиты не входили. Внешние программы `C:\GameDev\Tools\Git` и `C:\GameDev\Tools\ComfyUI`, скачанные архивы, модель/веса, черновики `generated/`, `ProjectAeria` и `References` в Git не добавлялись. В третьем коммите — только код/конфиги/workflow адаптера, 9 файлов Skills 07–08, документы/память и обезличенные JSON/тексты официальной лицензии/метаданных; ни одного `*.safetensors`/PNG/JPEG/лога/веса/дистрибутива там нет.
 
 Проверка после создания репозитория и коммитов:
 
 ```powershell
 & $git -C 'C:\GameDev\ProjectRPG' status --short --branch
-& $git -C 'C:\GameDev\ProjectRPG' log --oneline --decorate -2
+& $git -C 'C:\GameDev\ProjectRPG' log --oneline --decorate -3
 & $git -C 'C:\GameDev\ProjectRPG' tag --list --format='%(refname:short) -> %(objectname:short)'
 & $git -C 'C:\GameDev\ProjectRPG' ls-files
 & $git -C 'C:\GameDev\ProjectRPG' remote -v
 ```
 
-Ожидаемо: ветка `main`, чистый статус после второго коммита, два коммита, тег на начальном коммите, отсутствие remotes. Если появились изменения — сначала пойми, чьи они и к какой задаче относятся; не откатывай и не удаляй их вслепую.
+Ожидаемо: ветка `main`, чистый статус после третьего коммита, три коммита, тег на начальном коммите, отсутствие remotes. Если появились изменения — сначала пойми, чьи они и к какой задаче относятся; не откатывай и не удаляй их вслепую.
 
 ## 3. Что отслеживается, а что исключается
 

@@ -1,0 +1,336 @@
+{
+  "stage": "AI Art Generation Core 1.0",
+  "status": "COMPLETE",
+  "recorded_at": "2026-12-23T16:22:17Z",
+  "authority": "Owner-approved local experimental concept generation; specific model and limits in current task; D-036..D-038. Not game development.",
+  "workspace": "C:\\GameDev\\ProjectRPG",
+  "model": {
+    "name": "Stable Diffusion XL Base 1.0",
+    "developer": "Stability AI",
+    "repository": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+    "filename": "sd_xl_base_1.0.safetensors",
+    "format": "safetensors",
+    "size_bytes": 6938078334,
+    "official_lfs_sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+    "local_sha256_verified": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+    "sha256_matches": true,
+    "license": "CreativeML Open RAIL++-M",
+    "license_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/462165984030d82259a11f4367a4eed129e94a7b/LICENSE.md",
+    "installed_path": "C:\\GameDev\\Tools\\ComfyUI\\ComfyUI\\models\\checkpoints\\sd_xl_base_1.0.safetensors",
+    "safetensors_validated": true,
+    "tensor_count": 2515,
+    "tensor_dtype_counts": {
+      "F16": 2515
+    },
+    "header_length_bytes": 402436,
+    "git_tracked": false
+  },
+  "download": {
+    "official_pinned_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/462165984030d82259a11f4367a4eed129e94a7b/sd_xl_base_1.0.safetensors",
+    "model_bytes_downloaded": 6938078334,
+    "part_suffix_used": true,
+    "resume_enabled": true,
+    "disconnect_observed": false,
+    "final_rename_only_after_size_sha_safetensors_checks": true,
+    "additional_models_downloaded": 0
+  },
+  "api": {
+    "base_url": "http://127.0.0.1:8188",
+    "comfyui_version": "0.49.0",
+    "python_version": "3.13.14",
+    "observed_endpoints": {
+      "system_stats": 200,
+      "object_info": 200,
+      "queue": 200,
+      "prompt_post": 200,
+      "history_get": 200,
+      "view_get": 200
+    },
+    "checkpoint_detected": true,
+    "object_info_nodes": 720,
+    "sampler_supported": true,
+    "scheduler_supported": true
+  },
+  "workflow": {
+    "path": "tools/art/workflows/sdxl_text_to_image.json",
+    "sha256": "e1782e2a4e3be1a1101e70f9bfc89e85a23a25e74181da1eaf68018bf3b07875",
+    "nodes": [
+      "CheckpointLoaderSimple",
+      "CLIPTextEncode",
+      "CLIPTextEncode",
+      "EmptyLatentImage",
+      "KSampler",
+      "VAEDecode",
+      "SaveImage"
+    ],
+    "batch_size": 1,
+    "denoise": 1.0,
+    "directed_acyclic": true
+  },
+  "adapter": {
+    "files": [
+      "tools/art/comfy_client.py",
+      "tools/art/generate_image.py",
+      "tools/art/check_generation.py",
+      "tools/art/config/models.json",
+      "tools/art/config/presets.json"
+    ],
+    "tested_live": true,
+    "creation_pipeline": "GET system_stats/object_info/queue -> POST /prompt -> GET /history/{prompt_id} -> GET /view -> PNG validation -> exclusive PNG+JSON writes",
+    "python_compile_passed": true,
+    "dry_run_passed": true,
+    "negative_parameter_validation_passed": true,
+    "external_url_and_path_traversal_rejected": true,
+    "approved_false_disable_test_passed": true,
+    "offline_service_exit_code": 3
+  },
+  "tests": [
+    {
+      "test": 1,
+      "name": "CHARACTER",
+      "asset_id": "mage_concept_001",
+      "category": "characters",
+      "status": "CONCEPT",
+      "output_png": "generated/characters/mage_concept_001_20261223T161643Z_2e7a8385.png",
+      "output_png_absolute": "C:\\GameDev\\ProjectRPG\\generated\\characters\\mage_concept_001_20261223T161643Z_2e7a8385.png",
+      "metadata_json": "generated/characters/mage_concept_001_20261223T161643Z_2e7a8385.json",
+      "output_sha256": "d8c4d04f58b2e617c4695faf6c54a89a44de96fc0102a3c1fa2e2a5d48e715c9",
+      "output_bytes": 738997,
+      "output_sha256_matches_metadata": true,
+      "read_image_inspected": true,
+      "prompt_id": "1535d5b2-9e21-4115-a6f7-5a7534d1bb52",
+      "width": 768,
+      "height": 768,
+      "seed": 421001,
+      "steps": 25,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "queue_wait_seconds": 0.002,
+      "generation_seconds": 13.036,
+      "total_seconds_from_submit_to_completion": 13.291,
+      "execution_started_at": "2026-12-23T16:16:30.248Z",
+      "execution_completed_at": "2026-12-23T16:16:43.284Z",
+      "nvidia_smi_250ms": {
+        "samples_in_active_window": 42,
+        "memory_used_mib_average": 6242.9,
+        "memory_used_mib_min": 1645.0,
+        "memory_used_mib_max": 7563.0,
+        "memory_free_mib_at_peak": 629.0,
+        "gpu_utilization_pct_average": 70.2,
+        "gpu_utilization_pct_max": 100.0,
+        "temperature_c_max": 54.97,
+        "note": "nvidia-smi memory.used includes total GPU allocation including the server/model cache; sampled about every 250 ms, not a continuous hardware peak."
+      },
+      "adapter_system_stats_sampling": {
+        "samples": 27,
+        "interval_seconds": 0.5,
+        "average_used_bytes": 5928081084.2,
+        "peak_used_bytes": 7514815688,
+        "note": "Оценка по периодическим GET /system_stats: used = vram_total - vram_free. Это не непрерывный аппаратный максимум; фактическое потребление зависит от шага и выгрузки модели."
+      },
+      "runtime_status": "success",
+      "technical_errors": [],
+      "retries": 0,
+      "visual_scores_0_10": {
+        "prompt_alignment": 8,
+        "artistic_craft": 8,
+        "readability": 9,
+        "composition": 8,
+        "color_harmony": 9,
+        "detail": 8,
+        "concept_usefulness": 8
+      },
+      "visual_score_average_0_10": 8.29,
+      "defects_and_limitations": [
+        "Wings rendered as opaque white feathered wings rather than the requested translucent magical wings (prompt-alignment deviation).",
+        "Dark teal is concentrated in cloak lining/accent; costume reads mostly ivory, bronze and gold; crown and staff are larger than the prompt adjectives suggest.",
+        "Contact shadow under the boots is weak against the neutral gray background.",
+        "Hands/boots and some ornament are simplified; acceptable for a concept, not a final asset."
+      ]
+    },
+    {
+      "test": 2,
+      "name": "ENVIRONMENT",
+      "asset_id": "winter_town_concept_001",
+      "category": "environments",
+      "status": "CONCEPT",
+      "output_png": "generated/environments/winter_town_concept_001_20261223T161723Z_cf89225d.png",
+      "output_png_absolute": "C:\\GameDev\\ProjectRPG\\generated\\environments\\winter_town_concept_001_20261223T161723Z_cf89225d.png",
+      "metadata_json": "generated/environments/winter_town_concept_001_20261223T161723Z_cf89225d.json",
+      "output_sha256": "fe492c420653da6fa95d54607004f88f0ba9dba0448191d59548053f9a8d16b4",
+      "output_bytes": 1471224,
+      "output_sha256_matches_metadata": true,
+      "read_image_inspected": true,
+      "prompt_id": "f6c03bb0-a83a-4414-a040-9c2f094cd66a",
+      "width": 1152,
+      "height": 768,
+      "seed": 421002,
+      "steps": 25,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "queue_wait_seconds": 0.002,
+      "generation_seconds": 14.639,
+      "total_seconds_from_submit_to_completion": 14.885,
+      "execution_started_at": "2026-12-23T16:17:08.210Z",
+      "execution_completed_at": "2026-12-23T16:17:22.849Z",
+      "nvidia_smi_250ms": {
+        "samples_in_active_window": 47,
+        "memory_used_mib_average": 7282.2,
+        "memory_used_mib_min": 6621.0,
+        "memory_used_mib_max": 7598.0,
+        "memory_free_mib_at_peak": 594.0,
+        "gpu_utilization_pct_average": 90.6,
+        "gpu_utilization_pct_max": 100.0,
+        "temperature_c_max": 58.53,
+        "note": "nvidia-smi memory.used includes total GPU allocation including the server/model cache; sampled about every 250 ms, not a continuous hardware peak."
+      },
+      "adapter_system_stats_sampling": {
+        "samples": 30,
+        "interval_seconds": 0.5,
+        "average_used_bytes": 7059855526.7,
+        "peak_used_bytes": 7692503674,
+        "note": "Оценка по периодическим GET /system_stats: used = vram_total - vram_free. Это не непрерывный аппаратный максимум; фактическое потребление зависит от шага и выгрузки модели."
+      },
+      "runtime_status": "success",
+      "technical_errors": [],
+      "retries": 0,
+      "visual_scores_0_10": {
+        "prompt_alignment": 7,
+        "artistic_craft": 7,
+        "readability": 6,
+        "composition": 6,
+        "color_harmony": 8,
+        "detail": 7,
+        "concept_usefulness": 7
+      },
+      "visual_score_average_0_10": 6.86,
+      "defects_and_limitations": [
+        "View reads as a moderate oblique/isometric storybook view rather than a strongly top-down ~45-degree gameplay composition.",
+        "No unambiguous central playable square; dense buildings make the walkable hierarchy unclear.",
+        "Several stairways/path segments connect awkwardly or appear suspended; small lantern posts are inconsistent and partly deformed.",
+        "Blue-and-white lamps, flower-shaped ice decorations and magical crystals are weak or absent; buildings cropped at edges."
+      ]
+    },
+    {
+      "test": 3,
+      "name": "ICON",
+      "asset_id": "magic_skill_icon_001",
+      "category": "icons",
+      "status": "CONCEPT",
+      "output_png": "generated/icons/magic_skill_icon_001_20261223T161756Z_b112c2a1.png",
+      "output_png_absolute": "C:\\GameDev\\ProjectRPG\\generated\\icons\\magic_skill_icon_001_20261223T161756Z_b112c2a1.png",
+      "metadata_json": "generated/icons/magic_skill_icon_001_20261223T161756Z_b112c2a1.json",
+      "output_sha256": "e5d661cabef6a7620f07016f416faad9221eb6c3ac918cfb7faad82ac024689f",
+      "output_bytes": 1799830,
+      "output_sha256_matches_metadata": true,
+      "read_image_inspected": true,
+      "prompt_id": "9ec57746-4b0e-4fe7-8d1a-4fa54b0b7e29",
+      "width": 1024,
+      "height": 1024,
+      "seed": 421003,
+      "steps": 25,
+      "cfg": 6.5,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "queue_wait_seconds": 0.002,
+      "generation_seconds": 16.862,
+      "total_seconds_from_submit_to_completion": 17.263,
+      "execution_started_at": "2026-12-23T16:17:38.957Z",
+      "execution_completed_at": "2026-12-23T16:17:55.819Z",
+      "nvidia_smi_250ms": {
+        "samples_in_active_window": 54,
+        "memory_used_mib_average": 7150.1,
+        "memory_used_mib_min": 4880.0,
+        "memory_used_mib_max": 7577.0,
+        "memory_free_mib_at_peak": 615.0,
+        "gpu_utilization_pct_average": 93.2,
+        "gpu_utilization_pct_max": 100.0,
+        "temperature_c_max": 61.47,
+        "note": "nvidia-smi memory.used includes total GPU allocation including the server/model cache; sampled about every 250 ms, not a continuous hardware peak."
+      },
+      "adapter_system_stats_sampling": {
+        "samples": 35,
+        "interval_seconds": 0.5,
+        "average_used_bytes": 6859649666.5,
+        "peak_used_bytes": 7522253446,
+        "note": "Оценка по периодическим GET /system_stats: used = vram_total - vram_free. Это не непрерывный аппаратный максимум; фактическое потребление зависит от шага и выгрузки модели."
+      },
+      "runtime_status": "success",
+      "technical_errors": [],
+      "retries": 0,
+      "visual_scores_0_10": {
+        "prompt_alignment": 8,
+        "artistic_craft": 9,
+        "readability": 9,
+        "composition": 8,
+        "color_harmony": 9,
+        "detail": 8,
+        "concept_usefulness": 8
+      },
+      "visual_score_average_0_10": 8.43,
+      "defects_and_limitations": [
+        "Design reads as an opulent gold-filigree star/crystal emblem rather than a simpler crystal surrounded by energy.",
+        "Saturated ornate gold filigree and radiating points are busy; tips touch/crowd the square edges.",
+        "At 64x64 fine filigree/sparks merge and lose detail, although the cyan center and gold ring remain recognizable."
+      ]
+    }
+  ],
+  "icon_variants": [
+    {
+      "size": 128,
+      "path": "generated/icons/magic_skill_icon_001_20261223T161756Z_b112c2a1_128x128.png",
+      "sha256": "0af94abafad64a5ec91f47c530f4f09f634ff1e25215119c9023f77a59b25b94",
+      "bytes": 40308,
+      "metadata_sha256_matches": true,
+      "read_image_inspected": true,
+      "readability": "clear central crystal/gold ring silhouette; fine filigree merges progressively at 96 and 64 px, strongest loss at 64 px"
+    },
+    {
+      "size": 96,
+      "path": "generated/icons/magic_skill_icon_001_20261223T161756Z_b112c2a1_96x96.png",
+      "sha256": "a2eb530e6ba368386a67905647c075acff2acffbcd771214ef50fa03f80725b6",
+      "bytes": 23352,
+      "metadata_sha256_matches": true,
+      "read_image_inspected": true,
+      "readability": "clear central crystal/gold ring silhouette; fine filigree merges progressively at 96 and 64 px, strongest loss at 64 px"
+    },
+    {
+      "size": 64,
+      "path": "generated/icons/magic_skill_icon_001_20261223T161756Z_b112c2a1_64x64.png",
+      "sha256": "1f16c772e922659c651821cf53ba0999fae7cd8af462ea518886da0715ddc99e",
+      "bytes": 10666,
+      "metadata_sha256_matches": true,
+      "read_image_inspected": true,
+      "readability": "clear central crystal/gold ring silhouette; fine filigree merges progressively at 96 and 64 px, strongest loss at 64 px"
+    }
+  ],
+  "contact_sheet": {
+    "path": "generated/tests/first_art_generation_preview.jpg",
+    "absolute_path": "C:\\GameDev\\ProjectRPG\\generated\\tests\\first_art_generation_preview.jpg",
+    "sha256": "76f4495053eed7a6366578a055fdffa29589278b8307ec841e58ae1781387500",
+    "bytes": 1670695,
+    "width": 2400,
+    "height": 2460,
+    "format": "JPEG",
+    "read_image_inspected": true,
+    "includes_original_concepts_and_native_size_icon_variants": true,
+    "git_tracked": false
+  },
+  "visual_review": {
+    "method": "Manual visual assessment of actual PNGs opened via read_image; adapted 7-criterion concept rubric from game-art-direction/game-image-generation; not a game render QA and not owner approval.",
+    "highest_priority_observation": "Three technically successful concepts; TEST01 strongest character concept, TEST02 useful mood/palette but weak gameplay-camera/walkability composition, TEST03 strong bold icon that remains recognizable at small sizes. None are approved game assets."
+  },
+  "git": {
+    "head_before_commit": "78b99621fb1e1966a400694c555cf2dd722b45e3",
+    "status_before_clean": true
+  },
+  "limitations": [
+    "Tested only one model, one preset, three seeds at the specified resolutions; no general quality/speed guarantee.",
+    "VRAM averages/peaks are sampled approximations; RTX 3060 Ti 8 GiB offers little headroom at these settings.",
+    "Images are status CONCEPT drafts; owner approval and art-direction decisions remain outstanding.",
+    "No additional models, LoRAs, VAE, custom nodes, Python packages or paid APIs were used."
+  ]
+}
