@@ -1,0 +1,263 @@
+{
+  "stage": "Game Development Infrastructure 1.0",
+  "status": "COMPLETE",
+  "recorded_at": "2026-12-23T19:02:52+0300",
+  "authority": {
+    "owner_approval": "H-09",
+    "decision_id": "D-033",
+    "scope": "Only official Git for Windows Portable x64 and ComfyUI Windows Portable NVIDIA; no models, other programs, game development, DSH profile/Python changes"
+  },
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "architecture": "AMD64",
+    "nvidia_driver": "621.47",
+    "gpu_smi": "NVIDIA GeForce RTX 3060 Ti, 8192 MiB",
+    "tools_root": "C:\\GameDev\\Tools",
+    "workspace": "C:\\GameDev\\ProjectRPG"
+  },
+  "git": {
+    "version": "2.56.1.windows.2",
+    "version_output": "git version 2.56.1.windows.2",
+    "executable": "C:\\GameDev\\Tools\\Git\\cmd\\git.exe",
+    "installation": "C:\\GameDev\\Tools\\Git",
+    "source_release": "https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2",
+    "archive": {
+      "path": "C:\\GameDev\\Tools\\Downloads\\PortableGit-2.56.1.2-64-bit.7z.exe",
+      "name": "PortableGit-2.56.1.2-64-bit.7z.exe",
+      "bytes": 69576064,
+      "official_sha256": "61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391",
+      "local_sha256": "61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391",
+      "matches": true
+    },
+    "authenticode": {
+      "status": "Valid",
+      "signer": "CN=Johannes Schindelin, O=Johannes Schindelin, L=Bruehl, C=DE",
+      "thumbprint": "04DA95E99FB715F9CA87D08DDDC143A49B72687C"
+    },
+    "installed": {
+      "files": 9541,
+      "bytes": 440892659
+    },
+    "not_on_path": true,
+    "global_gitconfig_created": false,
+    "repository": {
+      "root": "C:\\GameDev\\ProjectRPG",
+      "git_dir": "C:\\GameDev\\ProjectRPG\\.git",
+      "branch": "main",
+      "local_user_name": "ProjectRPG",
+      "local_user_email": "projectrpg@localhost",
+      "core_autocrlf": false,
+      "baseline_commit": "6c18d1b7e233ca5d180f7fafb7c9318fd596bb34",
+      "baseline_subject": "Initialize ProjectRPG development infrastructure and Game Development Core 1.0",
+      "tag": "infrastructure-core-v1.0",
+      "tag_type": "annotated",
+      "tag_target": "6c18d1b7e233ca5d180f7fafb7c9318fd596bb34",
+      "follow_up_subject": "Add local ComfyUI infrastructure and tooling",
+      "tracked_files_baseline": 32,
+      "tracked_files_after_follow_up": 42,
+      "remotes": []
+    }
+  },
+  "comfyui": {
+    "version": "0.49.0",
+    "project": "ComfyUI Windows Portable NVIDIA",
+    "installation": "C:\\GameDev\\Tools\\ComfyUI",
+    "official_docs": "https://docs.comfy.org/installation/comfyui_portable_windows",
+    "official_repo": "https://github.com/Comfy-Org/ComfyUI",
+    "official_release": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+    "archive": {
+      "path": "C:\\GameDev\\Tools\\Downloads\\ComfyUI_windows_portable_nvidia.7z",
+      "name": "ComfyUI_windows_portable_nvidia.7z",
+      "bytes": 2061674932,
+      "official_sha256": "e9b0c0ca2cb171082f814489e106e377aaa20034aa3a9acb3ffd32667e95405d",
+      "local_sha256": "e9b0c0ca2cb171082f814489e106e377aaa20034aa3a9acb3ffd32667e95405d",
+      "matches": true,
+      "seven_zip_test": "OK"
+    },
+    "installed": {
+      "files": 65862,
+      "bytes": 4624016296
+    },
+    "runtime": {
+      "python_executable": "C:\\GameDev\\Tools\\ComfyUI\\python_embeded\\python.exe",
+      "python_version": "3.13.14",
+      "python_isolation": "prefix/base_prefix python_embeded; separate from DSH Python",
+      "pytorch": "2.14.1+cu130",
+      "torch_cuda_runtime": "13.0",
+      "cudnn": 92400,
+      "torch_is_cuda_build": true,
+      "torch_cuda_available": true,
+      "cuda_device_count": 1,
+      "gpu_name": "NVIDIA GeForce RTX 3060 Ti",
+      "compute_capability": [
+        8,
+        6
+      ],
+      "vram_total_bytes": 8589410304,
+      "vram_free_bytes_at_direct_check": 7486832640
+    },
+    "required_paths_present": [
+      "python_embeded\\python.exe",
+      "ComfyUI\\main.py",
+      "run_nvidia_gpu.bat",
+      "ComfyUI\\models\\checkpoints",
+      "ComfyUI\\models\\loras",
+      "ComfyUI\\models\\vae",
+      "ComfyUI\\input",
+      "ComfyUI\\output",
+      "ComfyUI\\custom_nodes"
+    ],
+    "models": {
+      "downloaded_generative_models": 0,
+      "downloaded_checkpoints": 0,
+      "downloaded_loras": 0,
+      "downloaded_primary_vaes": 0,
+      "third_party_custom_nodes_installed": 0,
+      "bundled_approx_vae_service_files": 6,
+      "bundled_approx_vae_bytes": 14731154,
+      "note": "Six small approx VAE preview files are already included in the official archive under models/vae_approx; they were not downloaded separately and are not generative checkpoints."
+    },
+    "launch_command": [
+      "C:\\GameDev\\Tools\\ComfyUI\\python_embeded\\python.exe",
+      "-s",
+      "C:\\GameDev\\Tools\\ComfyUI\\ComfyUI\\main.py",
+      "--windows-standalone-build",
+      "--disable-auto-launch",
+      "--listen",
+      "127.0.0.1",
+      "--port",
+      "8188",
+      "--offline"
+    ]
+  },
+  "downloads_total_bytes": 2131250996,
+  "download_limit_declared": "10 GB",
+  "local_api_smoke": {
+    "base_url": "http://127.0.0.1:8188",
+    "listener": "127.0.0.1:8188 only",
+    "probe_result_file": "tools/verification/api-live-probe.json",
+    "endpoints": {
+      "system_stats": {
+        "http_status": 200,
+        "bytes": 1230,
+        "content_type": "application/json; charset=utf-8"
+      },
+      "object_info": {
+        "http_status": 200,
+        "bytes": 924090,
+        "node_count": 720,
+        "contains_core_nodes": [
+          "KSampler",
+          "CheckpointLoaderSimple",
+          "CLIPTextEncode",
+          "VAEDecode",
+          "VAELoader"
+        ]
+      },
+      "queue": {
+        "http_status": 200,
+        "bytes": 42,
+        "body": {
+          "queue_running": [],
+          "queue_pending": []
+        }
+      }
+    },
+    "live_system_stats": {
+      "comfyui_version": "0.49.0",
+      "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "pytorch_version": "2.14.1+cu130",
+      "embedded_python": true,
+      "deploy_environment": "local-portable",
+      "argv": [
+        "C:\\GameDev\\Tools\\ComfyUI\\ComfyUI\\main.py",
+        "--windows-standalone-build",
+        "--disable-auto-launch",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "8188",
+        "--offline"
+      ]
+    },
+    "live_device": {
+      "name": "cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync",
+      "type": "cuda",
+      "index": 0,
+      "vram_total": 8589410304,
+      "vram_free": 7486832640,
+      "torch_vram_total": 0,
+      "torch_vram_free": 0
+    },
+    "stderr_scan": {
+      "critical_or_error_lines": 0,
+      "warning_lines": 3,
+      "warnings": [
+        "Windows single GPU mode forced by upstream due to NVIDIA-related issue",
+        "User settings stored on server instead of browser storage",
+        "Multi-user setup would require explicit --multi-user flag"
+      ]
+    },
+    "owned_processes_stopped": true,
+    "port_closed_after_stop": true,
+    "remaining_comfyui_python_processes": 0,
+    "workflow_submitted": false,
+    "image_generation_tested": false,
+    "script_tests": {
+      "Start_ComfyUI_bat_from_stopped": "launched NVIDIA portable and became ready; free port; local loopback only",
+      "Start_ComfyUI_bat_when_running": "exit 0, reported already running, did not create second Python process",
+      "Check_ComfyUI_ps1_when_healthy": "exit 0, all checks OK, found 720 nodes and empty queue",
+      "Check_ComfyUI_ps1_when_stopped": "exit 1, clear service-unavailable message",
+      "forced_stop_exit_note": "The forced Stop-Process exit code was nonzero (-1), so the wrapper correctly showed its clear failure message."
+    }
+  },
+  "immutability": {
+    "method": "SHA-256 over sorted relative paths + NUL + file SHA-256; compared before/after",
+    "ProjectAeria": {
+      "files": 120,
+      "bytes": 242325926,
+      "before": "C41437F1A8AC949FE904B5DBCC30B632787103C74820AA82687C00BE6FEBD855",
+      "after": "C41437F1A8AC949FE904B5DBCC30B632787103C74820AA82687C00BE6FEBD855",
+      "unchanged": true
+    },
+    "References": {
+      "files": 698,
+      "bytes": 393205415,
+      "before": "6B7AA435207541CAA8C3256796F394C48004E84C0C104608BED0A924DAFE8D91",
+      "after": "6B7AA435207541CAA8C3256796F394C48004E84C0C104608BED0A924DAFE8D91",
+      "unchanged": true
+    },
+    "DSH_Python": {
+      "path": "C:\\Users\\nikitos\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python",
+      "python_version": "3.12.14",
+      "files": 7413,
+      "bytes": 376251717,
+      "before": "12BC2CC78DAEA55B47981285879B23B40B434CD7687805DE2F002BA636F1529C",
+      "after": "12BC2CC78DAEA55B47981285879B23B40B434CD7687805DE2F002BA636F1529C",
+      "unchanged": true
+    },
+    "DSH_profile_config_hashes_unchanged": {
+      "cordis.patch.yml": "384D44CA6F850C61917A1BAD6339452342A32503874A1B2CA8EE0EADD0798A1D",
+      "cordis.yml": "C300DCF2EBC5F02062D6591268D29D3DB6FE45E0CB138F5467276FE2BA06076E",
+      "package.json": "BE6372093D0B3CD5DBEB1D6C9DD2C8CB2D2209F3CCFA5E32ECC6C38B8AA2EC7C",
+      "pnpm-workspace.yaml": "AE7C5B68E2F157528E62885804E69E88583897B775E03C86FCBE52FEAF498ABA"
+    },
+    "project_godot_exists": false
+  },
+  "limitations": [
+    "No generative model weights were downloaded; image generation is unavailable and untested.",
+    "Models, LoRAs, primary VAEs, custom nodes, other applications and game development remain outside this stage approval."
+  ],
+  "artifacts": [
+    "docs/GIT_WORKFLOW.md",
+    "docs/COMFYUI_SETUP.md",
+    "docs/GENERATION_PIPELINE.md",
+    "tools/Start_ComfyUI.bat",
+    "tools/Check_ComfyUI.ps1",
+    "tools/verification/release-metadata-initial.json",
+    "tools/verification/system_stats.initial.json",
+    "tools/verification/api-live-probe.json",
+    "tools/verification/comfyui-smoke-owned-process.json",
+    "tools/verification/infrastructure-verification.json"
+  ]
+}

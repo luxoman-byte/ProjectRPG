@@ -1,0 +1,18 @@
+{
+    "pid":  14252,
+    "executable":  "C:\\GameDev\\Tools\\ComfyUI\\python_embeded\\python.exe",
+    "main":  "C:\\GameDev\\Tools\\ComfyUI\\ComfyUI\\main.py",
+    "working_directory":  "C:\\GameDev\\Tools\\ComfyUI",
+    "arguments":  [
+                      "-s",
+                      "C:\\GameDev\\Tools\\ComfyUI\\ComfyUI\\main.py",
+                      "--windows-standalone-build",
+                      "--disable-auto-launch",
+                      "--listen",
+                      "127.0.0.1",
+                      "--port",
+                      "8188",
+                      "--offline"
+                  ],
+    "started_at":  "2026-12-23T18:57:29.2082096+03:00"
+}

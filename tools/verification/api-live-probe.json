@@ -1,0 +1,105 @@
+{
+  "base_url": "http://127.0.0.1:8188",
+  "probed_at": "2026-12-23T18:58:20+0300",
+  "result": {
+    "/system_stats": {
+      "http_status": 200,
+      "bytes": 1230,
+      "elapsed_s": 0.006,
+      "content_type": "application/json; charset=utf-8",
+      "parsed": {
+        "system": {
+          "os": "win32",
+          "ram_total": 34282635264,
+          "ram_free": 21270261760,
+          "comfyui_version": "0.49.0",
+          "required_frontend_version": "1.61.21",
+          "installed_templates_version": "0.11.135",
+          "required_templates_version": "0.11.135",
+          "comfy_package_versions": [
+            {
+              "name": "comfyui-frontend-package",
+              "installed": "1.61.21",
+              "required": "1.61.21"
+            },
+            {
+              "name": "comfyui-workflow-templates",
+              "installed": "0.11.135",
+              "required": "0.11.135"
+            },
+            {
+              "name": "comfyui-embedded-docs",
+              "installed": "0.5.20",
+              "required": "0.5.20"
+            },
+            {
+              "name": "comfy-aimdo",
+              "installed": "0.6.2",
+              "required": "0.6.2"
+            },
+            {
+              "name": "comfy-kitchen",
+              "installed": "0.2.44",
+              "required": "0.2.44"
+            }
+          ],
+          "python_version": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+          "pytorch_version": "2.14.1+cu130",
+          "embedded_python": true,
+          "deploy_environment": "local-portable",
+          "argv": [
+            "C:\\GameDev\\Tools\\ComfyUI\\ComfyUI\\main.py",
+            "--windows-standalone-build",
+            "--disable-auto-launch",
+            "--listen",
+            "127.0.0.1",
+            "--port",
+            "8188",
+            "--offline"
+          ]
+        },
+        "devices": [
+          {
+            "name": "cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync",
+            "type": "cuda",
+            "index": 0,
+            "vram_total": 8589410304,
+            "vram_free": 7486832640,
+            "torch_vram_total": 0,
+            "torch_vram_free": 0
+          }
+        ]
+      }
+    },
+    "/object_info": {
+      "http_status": 200,
+      "bytes": 924090,
+      "elapsed_s": 0.068,
+      "content_type": "application/json; charset=utf-8",
+      "node_count": 720,
+      "top_level_keys_sample": [
+        "KSampler",
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPSetLastLayer",
+        "VAEDecode",
+        "VAEEncode",
+        "VAEEncodeForInpaint",
+        "VAELoader"
+      ],
+      "all_categories_are_objects": true,
+      "contains_core_KSampler": true,
+      "contains_core_CheckpointLoaderSimple": true
+    },
+    "/queue": {
+      "http_status": 200,
+      "bytes": 42,
+      "elapsed_s": 0.001,
+      "content_type": "application/json; charset=utf-8",
+      "parsed": {
+        "queue_running": [],
+        "queue_pending": []
+      }
+    }
+  }
+}

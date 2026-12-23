@@ -1,0 +1,155 @@
+{
+  "git": {
+    "tag": "v2.56.1.windows.2",
+    "name": "Git for Windows v2.56.1.windows.2",
+    "published_at": "2026-11-30T18:16:21Z",
+    "html_url": "https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2",
+    "target_commitish": "main",
+    "body": "Changes since Git for Windows v2.56.1 (November 10th 2026)\n\nThe most exciting part about this release is support for running the SHA-1 computation with hardware-acceleration. To opt in, set `core.sha1dcBackend` either to `accel` or to `rust`. To force the computation back to the safe-but-slow default, you can set it to `c`. Let us know in the [Discussion](https://github.com/git-for-windows/git/discussions/6577) about your experience with this feature!\n\n### New Features\n\n* Comes with [Bash v5.3.20](https://cgit.git.savannah.gnu.org/cgit/bash.git/commit/?id=9c465866b7d849378369ef700cbe2965aa9691e3).\n* The startup cost of running `git.exe` [has been optimized a little](https://github.com/git-for-windows/git/pull/6512).\n* Comes with the MSYS2 runtime (Git for Windows flavor) based on [Cygwin v3.6.12](https://cygwin.com/pipermail/cygwin-announce/2026-October/013527.html).\n* Comes with [Git Credential Manager v3.1.0](https://github.com/git-ecosystem/git-credential-manager/releases/tag/v3.1.0).\n* Git for Windows now [offers hardware-accelerated](https://github.com/git-for-windows/git/pull/6508) implementations of [collision-detecting](https://github.com/cr-marcstevens/sha1collisiondetection) SHA-1. The original implementation remains the default; set `core.sha1dcBackend` to `accel` for accelerated C or to `rust` for the [Rust implementation](https://crates.io/crates/sha1dc), where available.\n\n### Bug Fixes\n\n* Checking out repositories with large numbers of symbolic links [used to take an unexpectedly long time](https://github.com/git-for-windows/git/issues/4059), which [has been addressed](https://github.com/git-for-windows/git/pull/6345).\n* In some sandboxes (as AI agents increasingly use), Git for Windows' `sh.exe` is hidden, inadvertently [causing `git.exe` to crash](https://github.com/git-for-windows/git/issues/6475). This bug has been fixed by [showing a proper error message instead](https://github.com/git-for-windows/git/pull/6358).\n\nFilename | SHA-256\n-------- | -------\nGit-2.56.1.2-64-bit.exe | 4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f\nGit-2.56.1.2-arm64.exe | 5ff5bb442ad5cfead030b4a3e490dc7e7d74b83f3a6b1ed85c8e66529c36cbff\nPortableGit-2.56.1.2-64-bit.7z.exe | 61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391\nPortableGit-2.56.1.2-arm64.7z.exe | 6f417e0941afd7fb2db81ffea2984bb77b8df23e595cb183bc38fb3b6d43e30e\nMinGit-2.56.1.2-64-bit.zip | e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28\nMinGit-2.56.1.2-arm64.zip | 84ae1d8b39131a6ad363004a3681cc9fa7490ce8eb82bc4f956fa047a2701caf\nMinGit-2.56.1.2-32-bit.zip | b6bd0d1622437f11bb9183b9eea50ef0b1d5f172bc2f4b645f774473b51b0036\nMinGit-2.56.1.2-busybox-64-bit.zip | 5384d777e7254568dc79a137e7d04e2b6070076af399d574bff06c3f3ffa53f0\nMinGit-2.56.1.2-busybox-arm64.zip | 48e35f581a2d9d79d815665cee289f9f7036f37399a010de82f31555b2e454db\nMinGit-2.56.1.2-busybox-32-bit.zip | 15fbaafbf17d5210f6882ffab2e087d17a371ce2ccf1d2d1c1cd74aaf47f810a\nGit-2.56.1.2-64-bit.tar.bz2 | 72af905d9b890c0d3f9d5107dad790cc9a6218d9fd66514556cb790e5ea91875\nGit-2.56.1.2-arm64.tar.bz2 | 6cc5b9c246d3419efe8ecbd210edc7ae0049d54375ec39bdc531593f3cf5416f\n",
+    "assets": [
+      {
+        "name": "Git-2.56.1.2-64-bit.exe",
+        "size": 75244576,
+        "digest": "sha256:4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
+        "content_type": "application/executable"
+      },
+      {
+        "name": "Git-2.56.1.2-64-bit.tar.bz2",
+        "size": 207515373,
+        "digest": "sha256:72af905d9b890c0d3f9d5107dad790cc9a6218d9fd66514556cb790e5ea91875",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.tar.bz2",
+        "content_type": "application/x-bzip2"
+      },
+      {
+        "name": "Git-2.56.1.2-arm64.exe",
+        "size": 72881112,
+        "digest": "sha256:5ff5bb442ad5cfead030b4a3e490dc7e7d74b83f3a6b1ed85c8e66529c36cbff",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-arm64.exe",
+        "content_type": "application/executable"
+      },
+      {
+        "name": "Git-2.56.1.2-arm64.tar.bz2",
+        "size": 231171363,
+        "digest": "sha256:6cc5b9c246d3419efe8ecbd210edc7ae0049d54375ec39bdc531593f3cf5416f",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-arm64.tar.bz2",
+        "content_type": "application/x-bzip2"
+      },
+      {
+        "name": "MinGit-2.56.1.2-32-bit.zip",
+        "size": 40386605,
+        "digest": "sha256:b6bd0d1622437f11bb9183b9eea50ef0b1d5f172bc2f4b645f774473b51b0036",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-32-bit.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "MinGit-2.56.1.2-64-bit.zip",
+        "size": 52686313,
+        "digest": "sha256:e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "MinGit-2.56.1.2-arm64.zip",
+        "size": 50605000,
+        "digest": "sha256:84ae1d8b39131a6ad363004a3681cc9fa7490ce8eb82bc4f956fa047a2701caf",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-arm64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "MinGit-2.56.1.2-busybox-32-bit.zip",
+        "size": 35864230,
+        "digest": "sha256:15fbaafbf17d5210f6882ffab2e087d17a371ce2ccf1d2d1c1cd74aaf47f810a",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-busybox-32-bit.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "MinGit-2.56.1.2-busybox-64-bit.zip",
+        "size": 48053650,
+        "digest": "sha256:5384d777e7254568dc79a137e7d04e2b6070076af399d574bff06c3f3ffa53f0",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-busybox-64-bit.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "MinGit-2.56.1.2-busybox-arm64.zip",
+        "size": 45975170,
+        "digest": "sha256:48e35f581a2d9d79d815665cee289f9f7036f37399a010de82f31555b2e454db",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-busybox-arm64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "pdbs-for-git-arm64-2.56.1.2-1.zip",
+        "size": 26768508,
+        "digest": "sha256:ec16a90a653d94b94873fe5cea552c7699116b989679965b463f390fd90ff369",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/pdbs-for-git-arm64-2.56.1.2-1.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "pdbs-for-git-ucrt64-2.56.1.2-1.zip",
+        "size": 18494281,
+        "digest": "sha256:7629ed968e867058f8724b782fffc60cffd973e2e6647cea6564acb727981c98",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/pdbs-for-git-ucrt64-2.56.1.2-1.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "PortableGit-2.56.1.2-64-bit.7z.exe",
+        "size": 69576064,
+        "digest": "sha256:61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-64-bit.7z.exe",
+        "content_type": "application/executable"
+      },
+      {
+        "name": "PortableGit-2.56.1.2-arm64.7z.exe",
+        "size": 66947504,
+        "digest": "sha256:6f417e0941afd7fb2db81ffea2984bb77b8df23e595cb183bc38fb3b6d43e30e",
+        "browser_download_url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-arm64.7z.exe",
+        "content_type": "application/executable"
+      }
+    ]
+  },
+  "comfy": {
+    "tag": "v0.49.0",
+    "name": "v0.49.0",
+    "published_at": "2026-12-15T01:20:26Z",
+    "html_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+    "target_commitish": "master",
+    "body": "## Highlights\r\n* ACE Music V1 Flash\r\n* Seemless Tiling nodes that work on many modern models to generate seemless textures. Use the \"Seemless Tiling\" and \"Seemless Tiling (VAE)\" nodes. Supported model families: Flux, Ideogram, Krea, MOSS, Qwen Image, Z image, Minimax Image.\r\n* Spark attention now works on GPUs as old as the 20 and 16 series. If you don't know what spark attention is try the \"Model Sparse Attention\" node in your favourite video workflow and enjoy the speed boost at the cost of some quality.\r\n* Various fixes, improvements and optimizations.\r\n\r\n## What's Changed\r\n* Update workflow templates to v0.11.131 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18332\r\n* Make SaveLoRA report its saved file and fix its file numbering by @guill in https://github.com/Comfy-Org/ComfyUI/pull/18341\r\n* Temporary workaround for turing GPUs crashing in ideogram. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18347\r\n* Fix lint issue. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18348\r\n* Bump comfyui-frontend-package to 1.61.17 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18239\r\n* [Partner Nodes] feat(BFL): add FLUX 3.1 Video nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18352\r\n* [Partner Nodes] feat(Meshy): add Edit Model and Rigging Check nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18312\r\n* Update workflow templates to v0.11.132 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18360\r\n* Remove accidentally included files by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18355\r\n* Free sampler step tensors earlier by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18354\r\n* Fix regression with PH3 image. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18368\r\n* Add CUDA  graphs for LTXAV, Qwen Image 2.1 and Krea2 (CORE-650) by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/17964\r\n* [Partner Nodes] feat(ByteDance): add Seed3D 3.0 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18374\r\n* Support ACE Music V1 Flash by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18379\r\n* Update workflow templates to v0.11.133 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18380\r\n* Revert \"[Partner Nodes] feat(ByteDance): add Seed3D 3.0 nodes\" by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18383\r\n* Add tags to SaveLoRA output by @guill in https://github.com/Comfy-Org/ComfyUI/pull/18382\r\n* Fix ace music crash on low vram. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18385\r\n* Update workflow templates to v0.11.134 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18384\r\n* Increase loop_depth maximum from 3 to 20 in ace music nodes. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18386\r\n* [Partner Nodes] feat(Meshy): move nodes to Meshy API v2 and Router by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18372\r\n* Support Direct3D-V3-1.1 by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18397\r\n* Fix SAM3 Detect node not detecting faces properly by @ryukbk in https://github.com/Comfy-Org/ComfyUI/pull/18394\r\n* Avoid useless weight dequantization in some cases. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18415\r\n* Fix comfy kitchen attention crash on ace music model. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18428\r\n* Update comfy-kitchen to v0.2.44 by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18436\r\n* Revert \"Temporary workaround for turing GPUs crashing in ideogram.\" by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18437\r\n* Require cudaMallocAsync for diffusion graphs by @0xDELUXA in https://github.com/Comfy-Org/ComfyUI/pull/18375\r\n* [Partner Nodes] feat(Meshy): add T3 Preview to the Smart Topology nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18423\r\n* Update embedded docs to v0.5.20 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18443\r\n* Enable pytorch attention by default on gfx1102 by @tvukovic-amd in https://github.com/Comfy-Org/ComfyUI/pull/18446\r\n* Bump comfyui-frontend-package to 1.61.20 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18356\r\n* Support mesh input and tilted poles in Create Camera Orbit by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18452\r\n* Fix SAM3 input range, position grid and SAM3.1 object pointers by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18453\r\n* Support top and bottom views in Direct3D-V3 Conditioning by @kijai in https://github.com/Comfy-Org/ComfyUI/pull/18444\r\n* [Partner Nodes] feat(OpenAI): add GPT-6.3 Astra model by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18442\r\n* feat: Add seamless tiling nodes by @alexisrolland in https://github.com/Comfy-Org/ComfyUI/pull/18431\r\n* Add core Chat and Chat Input nodes by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/18150\r\n* Fix chat unit tests for PromptRun results by @rattus128 in https://github.com/Comfy-Org/ComfyUI/pull/18456\r\n* [Partner Nodes] feat(Kling): add Kling 4.5 nodes by @bigcat88 in https://github.com/Comfy-Org/ComfyUI/pull/18449\r\n* Fix krea 2 regressions with kv cache and training. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18459\r\n* Bump comfyui-frontend-package to 1.61.21 by @comfy-pr-bot in https://github.com/Comfy-Org/ComfyUI/pull/18457\r\n* Don't cast to bf16 when using sparse attention on turing. by @comfyanonymous in https://github.com/Comfy-Org/ComfyUI/pull/18460\r\n* Update workflow templates to v0.11.135 by @comfyui-wiki in https://github.com/Comfy-Org/ComfyUI/pull/18454\r\n\r\n## New Contributors\r\n* @ryukbk made their first contribution in https://github.com/Comfy-Org/ComfyUI/pull/18394\r\n\r\n**Full Changelog**: https://github.com/Comfy-Org/ComfyUI/compare/v0.48.0...v0.49.0",
+    "assets": [
+      {
+        "name": "ComfyUI_windows_portable_amd.7z",
+        "size": 1678968836,
+        "digest": "sha256:3bc31e33469ad9872cda1b7bd1be7ee05f462135dc1014ca5217dcad5f8e4cef",
+        "browser_download_url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.49.0/ComfyUI_windows_portable_amd.7z",
+        "content_type": "application/x-7z-compressed"
+      },
+      {
+        "name": "ComfyUI_windows_portable_intel.7z",
+        "size": 1493782742,
+        "digest": "sha256:93844b395fbb93b2c13473634c15ebcffcbc29302cc4fb217543922c355ff68c",
+        "browser_download_url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.49.0/ComfyUI_windows_portable_intel.7z",
+        "content_type": "application/x-7z-compressed"
+      },
+      {
+        "name": "ComfyUI_windows_portable_nvidia.7z",
+        "size": 2061674932,
+        "digest": "sha256:e9b0c0ca2cb171082f814489e106e377aaa20034aa3a9acb3ffd32667e95405d",
+        "browser_download_url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.49.0/ComfyUI_windows_portable_nvidia.7z",
+        "content_type": "application/x-7z-compressed"
+      },
+      {
+        "name": "ComfyUI_windows_portable_nvidia_arm64.7z",
+        "size": 1895865453,
+        "digest": "sha256:1776b6b8256b2dbb12a58c4614f486890953cf445297a827533ce22da7d5a726",
+        "browser_download_url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.49.0/ComfyUI_windows_portable_nvidia_arm64.7z",
+        "content_type": "application/x-7z-compressed"
+      },
+      {
+        "name": "ComfyUI_windows_portable_nvidia_cu126.7z",
+        "size": 1953377203,
+        "digest": "sha256:5ee30187506bd2414dc83d8cc5d48002aa91b93d04f2bba8a2a40df2339ffc9c",
+        "browser_download_url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.49.0/ComfyUI_windows_portable_nvidia_cu126.7z",
+        "content_type": "application/x-7z-compressed"
+      }
+    ]
+  }
+}

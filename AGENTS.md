@@ -47,13 +47,17 @@
 - `docs/REFERENCE_INDEX.md` — что и в каком порядке читать из `C:\GameDev\References\analysis`.
 - `memory/APPROVED_REQUIREMENTS.md` — утверждённые владельцем требования (канон).
 - `memory/DECISIONS.md` — журнал решений; `memory/LESSONS.md` — уроки; `memory/BUGS.md` — журнал багов; `memory/PROGRESS.md` — статус и следующий шаг.
-- `docs/ENVIRONMENT_PHASE0.md`, `docs/INSTALL_OPTIONS.md` — сведения о среде и возможных установках (не выполнены).
+- `docs/ENVIRONMENT_PHASE0.md`, `docs/INSTALL_OPTIONS.md` — диагностика среды и исследование вариантов установки (историческая основа; актуальные статусы — в `memory/PROGRESS.md`).
+- `docs/GIT_WORKFLOW.md` — фактический путь локального Git, состояние репозитория, правила коммитов/тегов, `.gitignore` и безопасного восстановления.
+- `docs/COMFYUI_SETUP.md` — проверенная установка ComfyUI Portable NVIDIA, собственное окружение Python/PyTorch/CUDA, запуск и локальный API.
+- `docs/GENERATION_PIPELINE.md` — только будущий план интеграции Harness/локальной генерации; модели и генерация не утверждены/не проверены.
 - `.dsh/skills/` — шесть локальных проектных Skills Game Development Core 1.0; правила выбора — в разделе 7.
+- `tools/Start_ComfyUI.bat`, `tools/Check_ComfyUI.ps1` — безопасный локальный запуск NVIDIA-сборки и read-only проверка её состояния.
 - `tools/backups/` — резервные копии конфигурации и служебные материалы.
 
 ## 6. Текущий статус (2026-12-23)
 
-Подготовка Phase 0: структура `C:\GameDev\ProjectRPG` и документы созданы; игровой код и `project.godot` отсутствуют; программы не устанавливались. `skill-filesystem` и `agent-instructions` включены 2026-12-23 по подтверждению владельца и активны; шесть локальных Skills Game Development Core 1.0 установлены и проверены. Текущая сессия работает в `C:\GameDev\ProjectRPG`; `AGENTS.md` и проектный каталог Skills применяются в ней. См. `memory/PROGRESS.md`.
+Подготовка Phase 0: структура `C:\GameDev\ProjectRPG` и документы созданы; игровой код и `project.godot` отсутствуют. `skill-filesystem` и `agent-instructions` активны; шесть локальных Skills Game Development Core 1.0 установлены и проверены. В рамках ограниченного разрешения владельца H-09/D-033 установлены только официальные Git for Windows Portable x64 (`C:\GameDev\Tools\Git\cmd\git.exe`) и ComfyUI Windows Portable NVIDIA (`C:\GameDev\Tools\ComfyUI\`); создан локальный Git-репозиторий ProjectRPG с baseline-коммитом/тегом `infrastructure-core-v1.0` и коммитом инфраструктуры ComfyUI. Локальный API и NVIDIA CUDA проверены; генеративные модели не загружались, генерация изображений не проверялась. Другие программы, MCP, профиль DSH, встроенный Python DSH, ProjectAeria и References не изменялись. См. `memory/PROGRESS.md`, `docs/GIT_WORKFLOW.md`, `docs/COMFYUI_SETUP.md`.
 
 ## 7. Game Development Skill Routing
 
