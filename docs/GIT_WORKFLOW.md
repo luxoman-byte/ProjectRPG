@@ -29,7 +29,7 @@ Git Bash или `git-cmd.exe` для обычной работы не нужны
 
 ## 2. Текущее состояние репозитория
 
-| Параметр | Значение после Multi-Agent Game Studio 1.0 |
+| Параметр | Значение после Playable Prototype 0.1 |
 |---|---|
 | Единственный репозиторий | `C:\GameDev\ProjectRPG\.git` |
 | Ветка | `main` |
@@ -38,25 +38,27 @@ Git Bash или `git-cmd.exe` для обычной работы не нужны
 | Второй локальный коммит | `78b99621fb1e1966a400694c555cf2dd722b45e3` — `Add local ComfyUI infrastructure and tooling` |
 | Третий локальный коммит | `edbe0e4d4d0432757b382ed00f7552a38a83e5f3` — `Add local SDXL image generation adapter and art production skills`: адаптер `tools/art/*`, Skills 07–08, документация AI Art Core, память и проверочные JSON |
 | Четвёртый локальный коммит | `6cd4234501c8ee3134424bbafb68a0d580f946d3` — `Add Visual Development Lab tools, skills and documentation`: 4 вспомогательных инструмента, Skills 09–11, документация Visual Lab, обновлённая память |
-| Пятый локальный коммит | `Add specialized game studio subagent orchestration and independent review policies` — `game-studio-orchestrator` Skill, 5 политик, 16 ролевых профилей, `docs/MULTI_AGENT_DEVELOPMENT.md`, точечные обновления AGENTS/game-director/памяти; hash — `git log -1` |
+| Пятый локальный коммит | `314cecac4584edf67aa73d9dd664befb0e16ed00` — `Add specialized game studio subagent orchestration and independent review policies`: оркестратор, 5 политик, 16 ролевых профилей, документация и постоянные правила; предыдущий этап завершён |
+| Шестой локальный коммит | `ProjectRPG playable prototype 0.1` — первый реально запускаемый ограниченный прототип по H-13. Локальный тег **`playable-prototype-v0.1`** указывает на этот финальный коммит; hash — `git log -1`, `git rev-parse playable-prototype-v0.1^{}`. В коммите только исходники/сцены/выборочные assets/tests/документация/реальные снимки, без generated-логов/весов/`.godot` cache/сохранений |
 | Локальная идентичность | только в `.git/config`: `user.name = ProjectRPG`, `user.email = projectrpg@localhost` |
 | Локальные параметры | `core.autocrlf=false`, `core.quotepath=false`; глобальные настройки Git не изменялись |
 | Remotes / публикация | remotes отсутствуют; GitHub-аккаунт не создавался, ничего не отправлялось |
-| Tracked files | 32 в начальном коммите; 42 после второго; 65 после третьего; 83 после четвёртого; **106 после пятого** (добавлены 23 проверенных пути: SKILL.md оркестратора, 5 политик, 16 ролевых профилей, 1 документ; обновлены AGENTS, game-director, память и GIT_WORKFLOW) |
+| Tracked files | 32 в начальном коммите; 42 после второго; 65 после третьего; 83 после четвёртого; 106 после пятого; **264 после шестого** (добавлены 158 проверенных путей: клиентский Godot-проект с кодом/сценами/9 выборочными ресурсами/импорт-метаданными/тестами, 67 файлов реальных снимков/последовательности, 3 новых Skills, root-лаунчер/README, документация и инструменты; обновлены AGENTS/GIT_WORKFLOW и пять файлов памяти). Точный состав — `git show --stat`/`git ls-files` |
 
-**Состав базовой линии:** `AGENTS.md`, `.gitignore`, все 19 файлов шести Skills Game Development Core `.dsh/skills/`, пять исходных документов `docs/`, пять канонических файлов `memory/`, локальный валидатор `tools/validation/validate_gdc_schema.cjs`. Резервные копии `tools/backups/` в коммиты не входили. Внешние программы `C:\GameDev\Tools\Git` и `C:\GameDev\Tools\ComfyUI`, скачанные архивы, модель/веса, черновики `generated/`, `ProjectAeria` и `References` в Git не добавлялись. В третьем коммите — только код/конфиги/workflow адаптера, 9 файлов Skills 07–08, документы/память и обезличенные JSON/тексты официальной лицензии/метаданных. В четвёртом — 4 проверенных Python-инструмента, 12 текстовых/JSON файлов трёх новых Skills, документация Visual Lab, обновлённые AGENTS/память/GIT_WORKFLOW. В пятом — `game-studio-orchestrator` (SKILL +5 политик +16 ролевых профилей), `docs/MULTI_AGENT_DEVELOPMENT.md`, точечные постоянные правила AGENTS/game-director и обновлённая память. **Ни одного `*.safetensors`/PNG/JPEG/лога/веса/дистрибутива/черновика в коммитах нет.**
+**Состав базовой линии:** `AGENTS.md`, `.gitignore`, все 19 файлов шести Skills Game Development Core `.dsh/skills/`, пять исходных документов `docs/`, пять канонических файлов `memory/`, локальный валидатор `tools/validation/validate_gdc_schema.cjs`. Резервные копии `tools/backups/` в коммиты не входили. Внешние программы `C:\GameDev\Tools\Git`, `C:\GameDev\Tools\Godot`, `C:\GameDev\Tools\ComfyUI`, скачанные архивы, модель/веса, черновики `generated/`, `ProjectAeria` и `References` в Git не добавлялись. В третьем коммите — только код/конфиги/workflow адаптера, 9 файлов Skills 07–08, документы/память и обезличенные JSON/тексты официальной лицензии/метаданных. В четвёртом — 4 проверенных Python-инструмента, 12 текстовых/JSON файлов трёх новых Skills, документация Visual Lab, обновлённые AGENTS/память/GIT_WORKFLOW. В пятом — `game-studio-orchestrator` (SKILL +5 политик +16 ролевых профилей), `docs/MULTI_AGENT_DEVELOPMENT.md`, точечные постоянные правила AGENTS/game-director и обновлённая память. **В шестом — client-исходники/сцены/JSON-геометрия/9 выборочных DRAFT/CONCEPT PNG, их `.import`/`.uid`, headless/graphical QA-scripts, три новых Godot Skills, `PLAY_GAME.bat`, `README_PLAY_RU.md`, шесть прототипных docs, два tools-скрипта, 11 PNG1280×720+2 resolution PNG+52 JPEG реальной последовательности+сравнительный лист JPEG/manifest, обновлённая память.** Шестой коммит сознательно содержит выбранные малые игровые ресурсы и реальные доказательные изображения (не generated целиком). **Ни одного `*.safetensors`/веса/модели/дистрибутива/логов/пользовательских сохранений/`.godot` кэша/секретов в коммитах нет.**
 
 Проверка после создания репозитория и коммитов:
 
 ```powershell
 & $git -C 'C:\GameDev\ProjectRPG' status --short --branch
-& $git -C 'C:\GameDev\ProjectRPG' log --oneline --decorate -5
+& $git -C 'C:\GameDev\ProjectRPG' log --oneline --decorate -6
+& $git -C 'C:\GameDev\ProjectRPG' rev-parse playable-prototype-v0.1^{}
 & $git -C 'C:\GameDev\ProjectRPG' tag --list --format='%(refname:short) -> %(objectname:short)'
 & $git -C 'C:\GameDev\ProjectRPG' ls-files
 & $git -C 'C:\GameDev\ProjectRPG' remote -v
 ```
 
-Ожидаемо: ветка `main`, чистый статус после пятого коммита, пять коммитов, тег на начальном коммите, отсутствие remotes. Если появились изменения — сначала пойми, чьи они и к какой задаче относятся; не откатывай и не удаляй их вслепую.
+Ожидаемо: ветка `main`, чистый статус после шестого коммита, шесть коммитов; `infrastructure-core-v1.0` на историческом начальном коммите, `playable-prototype-v0.1` на шестом; отсутствие remotes. Если появились изменения — сначала пойми, чьи они и к какой задаче относятся; не откатывай и не удаляй их вслепую.
 
 ## 3. Что отслеживается, а что исключается
 

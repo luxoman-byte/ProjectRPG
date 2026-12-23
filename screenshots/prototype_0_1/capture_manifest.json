@@ -1,0 +1,728 @@
+{
+  "images": [
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/01_START_105.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/02_START_NO_HUD.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/03_PLAYER_090.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/04_PLAYER_120.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/05_NEAR_WATER.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/06_NEAR_PORTAL.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/07_PORTAL_DIALOG.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/07B_PORTAL_CONTINUE_NOTICE.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/08_COLLISION_DEBUG.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/09_CAMERA_DEBUG.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    },
+    {
+      "file": "C:/GameDev/ProjectRPG/screenshots/prototype_0_1/10_MOVEMENT.png",
+      "format": "PNG",
+      "height": 720,
+      "save_error": 0,
+      "width": 1280
+    }
+  ],
+  "movement_sequence": {
+    "duration_s": 6.4,
+    "format": "JPEG quality90 from actual 1280x720 Godot viewport captures",
+    "fps": 8.0,
+    "last_recorded_position_before_stop": [
+      799.804138183594,
+      403.998260498047
+    ],
+    "reset_position_for_next_capture": [
+      640.0,
+      406.0
+    ],
+    "route": "real click-to-move A* start→Ancient Gate trigger→near start→open central plaza point (800,406); automatic walking; no teleport during recording",
+    "sample_legs": [
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "to_portal",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "return_to_start",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza",
+      "to_central_plaza"
+    ],
+    "sample_positions": [
+      [
+        651.7,
+        404.6
+      ],
+      [
+        672.7,
+        404.3
+      ],
+      [
+        693.7,
+        404.1
+      ],
+      [
+        712.4,
+        391.3
+      ],
+      [
+        725.2,
+        378.6
+      ],
+      [
+        742.1,
+        361.6
+      ],
+      [
+        757.0,
+        346.8
+      ],
+      [
+        776.1,
+        327.7
+      ],
+      [
+        791.0,
+        312.9
+      ],
+      [
+        808.0,
+        295.9
+      ],
+      [
+        822.8,
+        281.1
+      ],
+      [
+        839.8,
+        264.1
+      ],
+      [
+        854.7,
+        249.3
+      ],
+      [
+        871.7,
+        232.3
+      ],
+      [
+        887.9,
+        228.1
+      ],
+      [
+        911.9,
+        228.1
+      ],
+      [
+        932.9,
+        228.0
+      ],
+      [
+        959.9,
+        228.0
+      ],
+      [
+        980.9,
+        228.0
+      ],
+      [
+        1002.3,
+        221.7
+      ],
+      [
+        1009.4,
+        220.0
+      ],
+      [
+        993.2,
+        237.7
+      ],
+      [
+        978.0,
+        251.0
+      ],
+      [
+        954.0,
+        251.5
+      ],
+      [
+        933.0,
+        252.0
+      ],
+      [
+        916.0,
+        268.9
+      ],
+      [
+        901.1,
+        283.7
+      ],
+      [
+        884.0,
+        300.6
+      ],
+      [
+        869.1,
+        315.4
+      ],
+      [
+        854.2,
+        330.2
+      ],
+      [
+        837.2,
+        347.1
+      ],
+      [
+        820.2,
+        364.0
+      ],
+      [
+        805.3,
+        378.8
+      ],
+      [
+        788.3,
+        395.7
+      ],
+      [
+        770.3,
+        395.8
+      ],
+      [
+        746.3,
+        395.9
+      ],
+      [
+        722.3,
+        396.0
+      ],
+      [
+        700.8,
+        403.4
+      ],
+      [
+        679.8,
+        403.6
+      ],
+      [
+        658.8,
+        403.8
+      ],
+      [
+        658.8,
+        403.9
+      ],
+      [
+        682.8,
+        403.9
+      ],
+      [
+        703.8,
+        404.0
+      ],
+      [
+        727.8,
+        404.0
+      ],
+      [
+        748.8,
+        404.0
+      ],
+      [
+        772.8,
+        404.0
+      ],
+      [
+        793.8,
+        404.0
+      ],
+      [
+        799.8,
+        404.0
+      ],
+      [
+        799.8,
+        404.0
+      ],
+      [
+        799.8,
+        404.0
+      ],
+      [
+        799.8,
+        404.0
+      ],
+      [
+        799.8,
+        404.0
+      ]
+    ],
+    "sample_speeds": [
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "samples": [
+      {
+        "elapsed_s": 0.017,
+        "file": "movement_sequence/frame_000.jpg",
+        "index": 0,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 0.133,
+        "file": "movement_sequence/frame_001.jpg",
+        "index": 1,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 0.25,
+        "file": "movement_sequence/frame_002.jpg",
+        "index": 2,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 0.383,
+        "file": "movement_sequence/frame_003.jpg",
+        "index": 3,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 0.5,
+        "file": "movement_sequence/frame_004.jpg",
+        "index": 4,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 0.633,
+        "file": "movement_sequence/frame_005.jpg",
+        "index": 5,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 0.75,
+        "file": "movement_sequence/frame_006.jpg",
+        "index": 6,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 0.883,
+        "file": "movement_sequence/frame_007.jpg",
+        "index": 7,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 1.0,
+        "file": "movement_sequence/frame_008.jpg",
+        "index": 8,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 1.133,
+        "file": "movement_sequence/frame_009.jpg",
+        "index": 9,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 1.25,
+        "file": "movement_sequence/frame_010.jpg",
+        "index": 10,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 1.383,
+        "file": "movement_sequence/frame_011.jpg",
+        "index": 11,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 1.5,
+        "file": "movement_sequence/frame_012.jpg",
+        "index": 12,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 1.633,
+        "file": "movement_sequence/frame_013.jpg",
+        "index": 13,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 1.75,
+        "file": "movement_sequence/frame_014.jpg",
+        "index": 14,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 1.883,
+        "file": "movement_sequence/frame_015.jpg",
+        "index": 15,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 2.0,
+        "file": "movement_sequence/frame_016.jpg",
+        "index": 16,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 2.133,
+        "file": "movement_sequence/frame_017.jpg",
+        "index": 17,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 2.25,
+        "file": "movement_sequence/frame_018.jpg",
+        "index": 18,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 2.383,
+        "file": "movement_sequence/frame_019.jpg",
+        "index": 19,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 2.5,
+        "file": "movement_sequence/frame_020.jpg",
+        "index": 20,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 2.633,
+        "file": "movement_sequence/frame_021.jpg",
+        "index": 21,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 2.75,
+        "file": "movement_sequence/frame_022.jpg",
+        "index": 22,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 2.883,
+        "file": "movement_sequence/frame_023.jpg",
+        "index": 23,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 3.0,
+        "file": "movement_sequence/frame_024.jpg",
+        "index": 24,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 3.133,
+        "file": "movement_sequence/frame_025.jpg",
+        "index": 25,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 3.25,
+        "file": "movement_sequence/frame_026.jpg",
+        "index": 26,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 3.383,
+        "file": "movement_sequence/frame_027.jpg",
+        "index": 27,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 3.5,
+        "file": "movement_sequence/frame_028.jpg",
+        "index": 28,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 3.633,
+        "file": "movement_sequence/frame_029.jpg",
+        "index": 29,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 3.75,
+        "file": "movement_sequence/frame_030.jpg",
+        "index": 30,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 3.883,
+        "file": "movement_sequence/frame_031.jpg",
+        "index": 31,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 4.0,
+        "file": "movement_sequence/frame_032.jpg",
+        "index": 32,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 4.133,
+        "file": "movement_sequence/frame_033.jpg",
+        "index": 33,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 4.25,
+        "file": "movement_sequence/frame_034.jpg",
+        "index": 34,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 4.383,
+        "file": "movement_sequence/frame_035.jpg",
+        "index": 35,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 4.5,
+        "file": "movement_sequence/frame_036.jpg",
+        "index": 36,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 4.633,
+        "file": "movement_sequence/frame_037.jpg",
+        "index": 37,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 4.75,
+        "file": "movement_sequence/frame_038.jpg",
+        "index": 38,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 4.883,
+        "file": "movement_sequence/frame_039.jpg",
+        "index": 39,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 5.0,
+        "file": "movement_sequence/frame_040.jpg",
+        "index": 40,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 5.133,
+        "file": "movement_sequence/frame_041.jpg",
+        "index": 41,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 5.25,
+        "file": "movement_sequence/frame_042.jpg",
+        "index": 42,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 5.383,
+        "file": "movement_sequence/frame_043.jpg",
+        "index": 43,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 5.5,
+        "file": "movement_sequence/frame_044.jpg",
+        "index": 44,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 5.633,
+        "file": "movement_sequence/frame_045.jpg",
+        "index": 45,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 5.75,
+        "file": "movement_sequence/frame_046.jpg",
+        "index": 46,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 5.883,
+        "file": "movement_sequence/frame_047.jpg",
+        "index": 47,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 6.0,
+        "file": "movement_sequence/frame_048.jpg",
+        "index": 48,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 6.133,
+        "file": "movement_sequence/frame_049.jpg",
+        "index": 49,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 6.25,
+        "file": "movement_sequence/frame_050.jpg",
+        "index": 50,
+        "save_error": 0
+      },
+      {
+        "elapsed_s": 6.383,
+        "file": "movement_sequence/frame_051.jpg",
+        "index": 51,
+        "save_error": 0
+      }
+    ],
+    "total_frames": 52
+  }
+}
